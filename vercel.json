@@ -2,7 +2,30 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/privacy-policy", "destination": "https://app.auctixtech.com/privacy", "permanent": true },
-    { "source": "/privacy", "destination": "https://app.auctixtech.com/privacy", "permanent": true }
+    {
+      "source": "/privacy-policy",
+      "destination": "https://app.auctixtech.com/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://app.auctixtech.com/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/family",
+      "destination": "/home-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/home-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/business",
+      "destination": "/business-solutions",
+      "permanent": true
+    }
   ]
 }

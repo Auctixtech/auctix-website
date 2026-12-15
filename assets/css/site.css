@@ -265,3 +265,84 @@ textarea { min-height: 120px; resize: vertical; }
   .main-nav a, .header-actions .signin { padding: 8px 2px; font-size: 14px; }
   .site-header .container { gap: 8px 16px; }
 }
+
+/* Sign-in menu (two products) */
+.signin-menu { position: relative; }
+.signin-menu summary { list-style: none; cursor: pointer; color: var(--ink); font-weight: 600; font-size: 15px; padding: 12px 4px; }
+.signin-menu summary::-webkit-details-marker { display: none; }
+.signin-menu summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+.signin-menu[open] summary { color: var(--royal); }
+.signin-menu .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(6,8,40,0.14); padding: 8px; display: flex; flex-direction: column; }
+.signin-menu .menu a { display: block; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.signin-menu .menu a:hover { background: var(--tint); }
+.signin-menu .menu strong { display: block; font-size: 15px; }
+.signin-menu .menu span { display: block; font-size: 13px; color: var(--muted); padding-top: 2px; }
+
+/* Product doors (Home page) */
+.doors { display: flex; flex-wrap: wrap; gap: 24px; }
+.door { flex: 1 1 440px; min-width: 0; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; gap: 18px; border: 1px solid var(--line); background: #fff; }
+.door--family { border-top: 6px solid var(--sky); }
+.door--business { background: var(--navy); color: #fff; border: 0; border-top: 6px solid var(--royal); }
+.door .eyebrow { font-size: 13px; }
+.door--business .eyebrow { color: var(--sky); }
+.door h3 { font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
+.door > p { font-size: 17px; line-height: 1.6; color: var(--body); }
+.door--business > p { color: var(--on-navy); }
+.door--business .checks { color: var(--on-navy); }
+.door--business .checks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237FA3E0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.door .door-meta { font-size: 15px; font-weight: 700; color: var(--royal); }
+.door--business .door-meta { color: var(--sky-pale); }
+.door .actions { margin-top: auto; padding-top: 8px; }
+
+/* Problem cards */
+.problem { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.problem h3 { font-size: 21px; line-height: 1.25; }
+.problem p { font-size: 16px; line-height: 1.55; color: var(--body); }
+.problem .where { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.problem .where div { font-size: 15px; line-height: 1.5; color: var(--body-strong); }
+.problem .where b { display: inline-block; min-width: 74px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--royal); }
+
+/* Problem → fix pairs */
+.fix { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.fix .was { font-size: 14px; font-weight: 700; color: var(--muted); }
+.fix h3 { font-size: 19px; line-height: 1.3; }
+.fix p { font-size: 16px; line-height: 1.55; color: var(--body); }
+
+/* Family preview card */
+.fam { background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 30px 60px rgba(6,8,40,0.45); overflow: hidden; }
+.fam-tabs { display: flex; gap: 6px; padding: 12px 14px 0; background: var(--tint); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.fam-tabs span { padding: 9px 14px; border-radius: 10px 10px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.fam-tabs span.on { background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-color: #fff; margin-bottom: -1px; }
+.fam-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.fam-week { display: flex; gap: 8px; }
+.fam-week div { flex: 1 1 0; min-width: 0; background: var(--tint); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.fam-week div b { display: block; font-size: 14px; color: var(--ink); padding-top: 4px; }
+.fam-week div.low { background: #FFF1CC; color: #6B4A00; }
+.fam-week div.low b { color: #6B4A00; }
+.fam-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; font-weight: 600; }
+.fam-row small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+.fam-row b { font-size: 15px; white-space: nowrap; }
+.fam-row .ok { color: #176640; }
+.fam-row .warn { color: #8A4B00; }
+
+/* Two-up hero visual on Home */
+.duo { position: relative; display: flex; flex-direction: column; gap: 18px; }
+.duo .tag-label { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); padding-left: 4px; }
+
+/* Plan period line (Family plans) */
+.plan .alt { font-size: 15px; font-weight: 700; color: var(--body-strong); }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.jump a { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); text-decoration: none; font-weight: 700; font-size: 15px; color: var(--ink); }
+.jump a:hover { border-color: var(--royal); color: var(--royal); }
+.section-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 18px; }
+.section-label .eyebrow { font-size: 13px; }
+
+@media (max-width: 900px) {
+  .site-header .container { justify-content: center; }
+  .signin-menu .menu { right: auto; left: 50%; transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .door { padding: 26px; }
+  .signin-menu summary { padding: 8px 2px; font-size: 14px; }
+  .fam-week div { padding: 8px 2px; font-size: 11px; }
+}

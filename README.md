@@ -1,12 +1,14 @@
-# auctixtech.com
+# auctix.com
 
-Marketing site for AUCTIX by Auctix LLC. Plain static HTML, CSS and a little JavaScript: no build step, no dependencies.
+Marketing site for Auctix LLC's two products: **Auctix Family** (household finance, app at family.auctix.com) and **Auctix Business** (the AUCTIX platform for organizations, app at app.auctixtech.com). Plain static HTML, CSS and a little JavaScript: no build step, no dependencies.
 
 ## Pages
 
 | URL | File |
 |---|---|
-| `/` | `index.html` |
+| `/` | `index.html` (umbrella home: the problems we solve, the two products, shared promises) |
+| `/home-solutions` | `home-solutions.html` (Auctix Family; `/family` and `/home` redirect here) |
+| `/business-solutions` | `business-solutions.html` (Auctix Business: platform, editions, IT services; `/business` redirects here) |
 | `/nonprofits` | `nonprofits.html` |
 | `/pricing` | `pricing.html` |
 | `/demo` | `demo.html` (interactive click-through demo with sample data; one self-contained file) |
@@ -23,7 +25,7 @@ Works as-is on Cloudflare (Workers or Pages) or Vercel, with clean URLs (`/prici
 - **Cloudflare Pages:** connect this repo, framework preset "None", build command empty, output directory `/`. `_headers` sets security and cache headers; `_redirects` sends `/privacy` and `/privacy-policy` to the app's privacy policy.
 - **Vercel:** import the repo with no framework and no build command. `vercel.json` turns on clean URLs and the same redirects.
 
-Then point `auctixtech.com` (and `www`) at the host in Cloudflare DNS. `app.auctixtech.com` stays on Vercel and is unaffected.
+The site is served at `auctix.com`; canonical links and the sitemap use it. `app.auctixtech.com` (Auctix Business) and `family.auctix.com` (Auctix Family) are separate apps and are unaffected.
 
 ## The Get started form
 
@@ -33,4 +35,6 @@ Fields sent: name, email, phone, organization, org_type, team_size, tools[], acc
 
 ## Editing
 
-Edit the HTML directly; every page carries its own header and footer. The demo is one file, `demo.html`: its screens, sample data and guided tours are all in the script at the bottom. The same file is also published as a Claude artifact (https://claude.ai/artifact/1sTEfjhdrLTn3L3Vum1nkX); keep the two in sync. When prices change, update `pricing.html`, the plan summary in `nonprofits.html` and `recommend()` in `assets/js/get-started.js`.
+Edit the HTML directly; every page carries its own copy of the same header and footer (the header's Sign in menu links to both apps; `assets/js/nav.js` closes it). When you change one, change them all.
+
+Auctix Family prices are shown in `home-solutions.html` and `pricing.html` (Starter $49/yr or $5.99/mo, Family $99/yr or $9.99/mo, Pro $169/yr, as of Dec 15, 2026). The Family app reads its prices from Stripe, so update these pages whenever the Stripe prices change. The demo is one file, `demo.html`: its screens, sample data and guided tours are all in the script at the bottom. The same file is also published as a Claude artifact (https://claude.ai/artifact/1sTEfjhdrLTn3L3Vum1nkX); keep the two in sync. When prices change, update `pricing.html`, the plan summary in `nonprofits.html` and `recommend()` in `assets/js/get-started.js`.
