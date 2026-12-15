@@ -1,6 +1,6 @@
 # auctix.com
 
-Marketing site for Auctix LLC's two products: **Auctix Family** (household finance, app at family.auctix.com) and **Auctix Business** (the AUCTIX platform for organizations, app at app.auctixtech.com). Plain static HTML, CSS and a little JavaScript: no build step, no dependencies.
+Marketing site for Auctix LLC's two products: **Auctix Family** (household finance, app at family.auctix.com) and **Auctix Business** (the Auctix Business platform for organizations, app at app.auctixtech.com). Plain static HTML, CSS and a little JavaScript: no build step, no dependencies.
 
 ## Pages
 
@@ -29,7 +29,7 @@ The site is served at `auctix.com`; canonical links and the sitemap use it. `app
 
 ## The Get started form
 
-The form posts JSON to the address in `data-endpoint` on `<form id="gs-form">` in `get-started.html`. It's empty until the AUCTIX web-form endpoint exists (planned in the `auctix-business` repo: it creates a contact, an opportunity, a note with the answers and a follow-up task in the Auctix organization, and emails info@auctixtech.com). While it's empty, or if the request fails, visitors still see their summary plus an "Email these answers to Auctix" button with everything filled in.
+The form posts JSON to the address in `data-endpoint` on `<form id="gs-form">` in `get-started.html`. It's empty until the Auctix Business web-form endpoint exists (planned in the `auctix-business` repo: it creates a contact, an opportunity, a note with the answers and a follow-up task in the Auctix organization, and emails info@auctixtech.com). While it's empty, or if the request fails, visitors still see their summary plus an "Email these answers to Auctix" button with everything filled in.
 
 Fields sent: name, email, phone, organization, org_type, team_size, tools[], accounting, monthly_spend, admin_hours, goals[], time_back, timeline, plan_interest, recommended_plan, recommended_price, page, website (honeypot: must be empty), elapsed_ms.
 
