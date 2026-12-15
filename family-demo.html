@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auctix Family interactive demo</title>
+<meta name="claude:search" content="An interactive click-through demo of Auctix Family, household finance software, with a sample family. Take a guided tour of the week ahead, accounts, bills and subscriptions, cash forecast, family roles and successor access, linked households, the document vault, kids' money and the AI Accountant. A product tour.">
+<meta name="description" content="Click through Auctix Family with a sample family: the week ahead, every bank in one place, bills and subscriptions, a document vault, a successor, kids' money and an AI Accountant. No sign-up.">
+<link rel="canonical" href="https://auctix.com/family-demo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Auctix">
+<meta property="og:title" content="Try Auctix Family: interactive demo">
+<meta property="og:description" content="See what running your family's money on Auctix Family looks like. No sign-up, sample data.">
+<meta property="og:url" content="https://auctix.com/family-demo">
+<meta property="og:image" content="https://auctix.com/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Auctix Family interactive demo: the household app itself with a slim demo bar and a guided tour.
+   Same tokens as the Business demo (navy #191B53, royal #0D459F, light blue #7FA3E0, Manrope). All data is sample data. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F5F9,#0D0F2B);--sf:light-dark(#FFFFFF,#161939);--sf2:light-dark(#F7F8FC,#1C2047);
+--ink:light-dark(#161A2E,#E9ECF8);--mu:light-dark(#5A6072,#A6AECB);--ln:light-dark(#DCE0EA,#2B3062);--ln2:light-dark(#EDF0F6,#232750);
+--nv:#191B53;--ry:light-dark(#0D459F,#8DB0EE);--ryf:#0D459F;--lb:#7FA3E0;
+--okb:light-dark(#E5ECF9,#1F2D60);--ok:light-dark(#0D459F,#B4CBF3);
+--gnb:light-dark(#E2F3E9,#123826);--gn:light-dark(#176640,#86D8AC);
+--wnb:light-dark(#FDF0DC,#3A2B10);--wn:light-dark(#7A4A00,#F3C27A);
+--bdb:light-dark(#FDE7E5,#401818);--bd:light-dark(#B42318,#F5A097);
+--mub:light-dark(#EEF0F5,#252950)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ry)}
+:focus-visible{outline:3px solid var(--lb);outline-offset:2px}
+.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* demo bar */
+.demo{background:#0A0B26;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.01em;font-size:16px}
+.mark{width:28px;height:28px;border-radius:7px;background:#fff;display:grid;place-items:center}
+.brand small{font-weight:600;font-size:12px;color:#A9B4D6}
+.eds{display:flex;gap:4px;background:#17194A;border-radius:10px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.eds button{flex:none;border:0;background:transparent;color:#C9D2EE;font-weight:700;font-size:13px;padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;min-height:36px}
+.eds button[aria-pressed=true]{background:#fff;color:var(--nv)}
+.dright{margin-left:auto;display:flex;gap:8px}
+.dbtn.p{background:#fff;color:#191B53;border-color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.brand{color:#fff;text-decoration:none}
+.soon{margin-left:auto;font-size:10px;font-weight:800;color:#3A2400;background:#F2B33D;border-radius:4px;padding:1px 5px}
+.dbtn{border:1px solid #34387A;background:transparent;color:#fff;border-radius:8px;padding:0 12px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer}
+
+/* shell */
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.side{background:var(--nv);color:#D3DBF0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;z-index:25}
+.org{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid #343877;background:#23266A;color:#fff;text-align:left;cursor:pointer;min-height:52px}
+.badge{width:32px;height:32px;flex:none;border-radius:8px;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.org b{display:block;font-size:13px;line-height:1.25}.org span span{font-size:12px;color:#A9B4D6}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav h3{margin:0;padding:9px 12px 3px;font-size:12px;font-weight:700;color:#8F9CC8}
+.nav a{display:flex;align-items:center;gap:11px;min-height:35px;padding:0 12px;border-radius:8px;color:#D3DBF0;font-weight:600;font-size:14px;text-decoration:none}
+.nav a:hover{background:#20236A}
+.nav a[aria-current=page]{background:#2A3A8F;color:#fff;font-weight:700}
+.nav a .i{color:#A9B4D6}.nav a[aria-current=page] .i{color:#9DBDF5}
+.cnt{margin-left:auto;font-size:11px;font-weight:800;color:var(--nv);background:#9DBDF5;border-radius:999px;padding:1px 7px}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#23266A}
+.av{width:32px;height:32px;border-radius:50%;background:#3A4BA0;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.me b{display:block;font-size:13px;color:#fff}.me span span{font-size:12px;color:#A9B4D6}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 28px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.srch{flex:1 1 260px;max-width:480px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);color:var(--mu)}
+.card .srch,.content>.srch{flex:none}
+.srch input{border:0;background:transparent;outline:none;flex:1;font-size:15px;color:var(--ink)}
+.chip{font-size:12px;font-weight:700;color:var(--wn);background:var(--wnb);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ib{width:42px;height:42px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
+.menu{display:none}
+.askb{display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:14px;cursor:pointer;margin-left:auto;white-space:nowrap}
+.askb .i{color:var(--ry)}
+.content{padding:24px 28px 150px;max-width:1260px;width:100%;display:flex;flex-direction:column;gap:20px}
+
+/* page parts */
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.ph>div:first-child{flex:1 1 300px}
+.ph p{margin:0 0 3px;font-size:13px;font-weight:600;color:var(--mu)}
+.ph h1{margin:0;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:42px;padding:0 15px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--lb)}
+.btn.p{background:var(--ryf);border-color:var(--ryf);color:#fff}
+.btn.s{min-height:34px;padding:0 11px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kl{font-size:13px;font-weight:600;color:var(--mu)}
+.kv{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.ks{font-size:13px;color:var(--mu)}.ks.up{color:var(--ry);font-weight:600}
+.bad{color:var(--bd);font-weight:700}.warn{color:var(--wn);font-weight:700}.good{color:var(--gn);font-weight:700}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.ch h2{margin:0;font-size:16px;font-weight:800}
+.ch .x{margin-left:auto;font-size:13px;font-weight:700;color:var(--ry);text-decoration:none;cursor:pointer;background:none;border:0;padding:4px 0}
+.sub{font-size:13px;color:var(--mu)}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.g11{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.g12{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--mub);color:var(--mu)}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.gn{background:var(--gnb);color:var(--gn)}.pill.wn{background:var(--wnb);color:var(--wn)}.pill.bd{background:var(--bdb);color:var(--bd)}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:left;color:var(--mu);font-size:12px;font-weight:700;padding:8px;white-space:nowrap}
+.t td{padding:10px 8px;border-top:1px solid var(--ln2);vertical-align:middle}
+.t th:first-child,.t td:first-child{padding-left:0}.t th:last-child,.t td:last-child{padding-right:0}
+.t .r{text-align:right}
+.t tr.link{cursor:pointer}.t tr.link:hover td{background:var(--sf2)}
+.t tfoot td{font-weight:800;border-top:2px solid var(--ln)}
+.strong{font-weight:700}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 0;border-top:1px solid var(--ln2);color:var(--ink);text-decoration:none;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer;font-size:14px}
+.li:first-child{border-top:0}
+.li .f{flex:1;min-width:0}.li small{display:block;color:var(--mu);font-size:12px}
+.cntb{font-size:12px;font-weight:800;border-radius:6px;padding:3px 7px;min-width:28px;text-align:center}
+.mt{height:7px;border-radius:4px;background:var(--ln2);overflow:hidden}.mt i{display:block;height:100%;background:var(--ryf);border-radius:4px}
+.mt.w i{background:#D08A1A}.mt.b i{background:#C0392B}.mt.g i{background:#2F8A5B}
+.vb{display:flex;align-items:stretch;gap:6px;height:220px}
+.vbc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.vbw{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--ln)}
+.vbb{width:62%;max-width:38px;border-radius:4px 4px 0 0;background:var(--lb);opacity:.75}
+.vbb.hl{background:var(--ryf);opacity:1}
+.vbv{font-size:12px;font-weight:700;white-space:nowrap}.vbl{font-size:11px;color:var(--mu);white-space:nowrap}
+.hb{display:flex;flex-direction:column;gap:10px}
+.hbr{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.hbt{height:10px;border-radius:5px;background:var(--ln2);position:relative}
+.hbt i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--ryf)}
+.cb{width:22px;height:22px;border-radius:6px;border:2px solid var(--ln);background:var(--sf);display:grid;place-items:center;cursor:pointer;flex:none;padding:0;color:#fff}
+.cb.on{background:var(--ryf);border-color:var(--ryf)}
+.tog{width:44px;height:26px;border-radius:13px;border:0;background:var(--ln);position:relative;cursor:pointer;flex:none;padding:0}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.tog.on{background:var(--ryf)}.tog.on::after{left:21px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.inp{height:42px;border:1px solid var(--ln);border-radius:9px;background:var(--sf);padding:0 11px;font-size:16px;font-weight:500;width:100%}
+textarea.inp{height:auto;padding:10px 11px;resize:vertical;min-height:90px;line-height:1.45}
+.inp.sm{height:36px;font-size:15px;padding:0 8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:700;font-size:14px;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ryf)}
+.note{font-size:13px;color:var(--mu);background:var(--sf2);border:1px dashed var(--ln);border-radius:10px;padding:10px 12px}
+.ai{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ry)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:0 13px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--nv);color:#fff;border-color:var(--nv)}
+.tl{display:flex;flex-direction:column}
+.tli{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--ln2)}
+.tli:first-child{border-top:0}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--okb);color:var(--ok)}
+.tli b{font-size:14px}.tli small{display:block;color:var(--mu);font-size:12px}
+.empty{padding:26px;text-align:center;color:var(--mu);font-size:14px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.bdp{position:absolute;inset:0;background:rgba(8,10,35,.55)}
+.mdl{position:relative;background:var(--sf);border-radius:16px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.mdl.wide{width:min(880px,100%)}
+.mdl h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.mdl .acts{justify-content:flex-end}
+.wel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.welc{border:1px solid var(--ln);border-radius:14px;padding:16px;background:var(--sf2);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.welc:hover{border-color:var(--ryf)}
+.welc b{font-size:16px}.welc>span:last-child{font-size:13px;color:var(--mu)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--sf);z-index:55;box-shadow:-12px 0 40px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.drawer .dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--ln)}
+.drawer .db{padding:18px;overflow:auto;display:flex;flex-direction:column;gap:12px;flex:1}
+.bub{background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:14px}
+.bub.me{background:var(--okb);border-color:transparent;align-self:flex-end;max-width:85%}
+.qbtn{text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.tour{position:fixed;right:16px;bottom:16px;z-index:50;width:min(360px,calc(100vw - 32px));background:var(--nv);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px rgba(10,12,40,.4);display:flex;flex-direction:column;gap:8px}
+.tour p{margin:0;font-size:14px;color:#D3DBF0;line-height:1.5}
+.tour h4{margin:0;font-size:16px;font-weight:800}
+.tour .tm{font-size:12px;font-weight:700;color:#9DBDF5;display:flex;align-items:center;gap:8px}
+.tour .tm button{margin-left:auto;background:none;border:0;color:#A9B4D6;cursor:pointer;font-weight:700;font-size:13px;padding:6px}
+.tour .row button{min-height:38px;border-radius:9px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid #3B3F86;background:transparent;color:#fff}
+.tour .row .nx{background:#fff;color:var(--nv);border-color:#fff;margin-left:auto}
+.tdots{display:flex;gap:4px}.tdots i{width:6px;height:6px;border-radius:3px;background:#3B3F86}.tdots i.on{background:#9DBDF5;width:16px}
+.tpill{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--nv);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:46px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(10,12,40,.35)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:#0A0B26;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:.25s;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* devices */
+.stage{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:center}
+.phone{width:380px;height:780px;border-radius:44px;border:12px solid #0A0B26;background:#0A0B26;position:relative;flex:none;box-shadow:0 30px 60px rgba(10,12,40,.25)}
+.pscr{--pc:#0D459F;--pcl:#E5ECF9;position:absolute;inset:0;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;color-scheme:light;background:var(--bg);color:var(--ink)}
+.pbody{flex:1;overflow-y:auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.pbar{padding:34px 16px 12px;background:var(--nv);color:#fff;display:flex;align-items:center;gap:10px}
+.pbar b{font-size:17px}
+.ptabs{display:flex;border-top:1px solid var(--ln);background:var(--sf)}
+.ptabs button{flex:1;border:0;background:none;padding:8px 0 14px;font-size:11px;font-weight:700;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.ptabs button[aria-selected=true]{color:var(--ryf)}
+.pcard{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.side-note{flex:1 1 280px;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.browser{border-radius:14px;border:1px solid var(--ln);overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(10,12,40,.12)}
+.bbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:light-dark(#ECEEF4,#22264F)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#C9CEDB}
+.bbar span{margin-left:10px;flex:1;max-width:460px;background:var(--sf);border-radius:8px;padding:5px 12px;font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbody{color-scheme:light;background:#fff;color:#1F1C1A}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:0;bottom:0;width:270px;transform:translateX(-100%);transition:transform .2s}
+ .shell.open .side{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.3)}
+ .scrim{position:fixed;inset:0;background:rgba(8,10,35,.45);z-index:24}
+ .menu{display:grid}
+ .top{padding:10px 14px}
+ .content{padding:18px 14px 150px}
+ .g2,.g11,.g12,.g3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .demo{padding:8px 10px;gap:8px}
+ .content{padding-bottom:230px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px 14px}.kv{font-size:20px}.ks,.kl{font-size:12px}
+ .tour{left:8px;right:8px;bottom:8px;width:auto;padding:12px 14px;gap:6px}.tour p{font-size:13px;line-height:1.45}.tour h4{font-size:15px}.tdots{display:none}.tour .row button{min-height:36px}.brand small{display:none}
+ .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-top:1px solid var(--ln2)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}
+ .stack td::before{content:attr(data-l);color:var(--mu);font-size:12px;font-weight:700;text-align:left}
+ .stack td[data-l=""]::before{content:none}
+ .phone{width:100%;max-width:400px;height:720px;border-width:8px;border-radius:34px}
+ .wel{grid-template-columns:minmax(0,1fr)}
+ .chip{font-size:11px;padding:3px 8px}.dbtn.so{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Auctix Family additions */
+.hhsw{display:flex;flex-direction:column;gap:6px}
+.hhsw label{font-size:11px;font-weight:700;color:#8F9CC8;padding:0 4px}
+.hhsel{width:100%;height:40px;border-radius:9px;border:1px solid #343877;background:#23266A;color:#fff;font-weight:700;font-size:14px;padding:0 10px}
+.role{font-size:12px;color:#A9B4D6;padding:0 4px}
+.addb{width:100%;min-height:38px;border-radius:9px;border:1px dashed #4A4F9A;background:transparent;color:#D3DBF0;font-weight:700;font-size:14px;cursor:pointer}
+.plan{font-size:11px;font-weight:800;color:var(--nv);background:#9DBDF5;border-radius:4px;padding:1px 6px;margin-left:6px}
+.week{display:flex;flex-direction:column;gap:12px}
+.wmath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.wmath div{background:var(--sf2);border-radius:12px;padding:12px 14px}
+.wmath dt{font-size:12px;font-weight:700;color:var(--mu)}
+.wmath dd{margin:2px 0 0;font-size:clamp(18px,2vw,22px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wmath dd small{font-size:12px;font-weight:700;color:var(--mu);margin-left:4px}
+.wmath .low{background:var(--wnb)}.wmath .low dd{color:var(--wn)}
+.wdays{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.wdays li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--ln2);font-size:14px}
+.wdays li:first-child{border-top:0}
+.wdate{font-weight:800;color:var(--mu);font-size:13px;padding-top:1px}
+.witems{display:flex;flex-direction:column;gap:3px}
+.witem{display:flex;justify-content:space-between;gap:10px}
+.witem .amt{font-variant-numeric:tabular-nums;font-weight:700}
+.witem .amt.in{color:var(--gn)}
+.wbal{font-weight:800;font-variant-numeric:tabular-nums;min-width:90px;text-align:right}
+.wbal.lowest{color:var(--wn)}
+.wtot{font-size:13px;color:var(--mu);margin:0}
+.flags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.flags li{font-size:13px;padding:8px 12px;border-radius:9px;background:var(--sf2);color:var(--ink)}
+.flags li.am{background:var(--wnb);color:var(--wn);font-weight:600}
+.watch{border-top:1px solid var(--ln);padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.watch .lab{font-size:12px;font-weight:800;color:var(--mu)}
+.watch .warnl{font-size:13px;color:var(--wn)}
+.attn{display:flex;flex-direction:column;gap:8px}
+.at{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf)}
+.at.am{background:var(--wnb);border-color:transparent}
+.at .f{flex:1 1 220px;min-width:0;font-size:14px}.at .f small{display:block;color:var(--mu);font-size:12px}
+.at.am .f small{color:var(--wn)}
+.bal{display:flex;flex-direction:column}
+.balr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--ln2);font-size:14px}
+.balr:first-child{border-top:0}
+.balr small{display:block;color:var(--mu);font-size:12px}
+.balr b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.balr b small{font-weight:600}
+.grp{font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding-top:6px}
+.acct{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--ln2);font-size:14px}
+.acct .nm b{display:block}.acct .nm small{display:block;color:var(--mu);font-size:12px}
+.acct .amt{text-align:right;font-variant-numeric:tabular-nums}
+.acct .amt b{display:block;font-size:16px}.acct .amt small{display:block;color:var(--mu);font-size:12px}
+.acct.stuck{background:var(--wnb);border-radius:10px;padding:12px;border-top:0;margin:4px 0}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:12px;background:var(--wnb);color:var(--wn);font-size:14px;font-weight:600}
+.banner.ok{background:var(--gnb);color:var(--gn)}
+.banner.info{background:var(--okb);color:var(--ok)}
+.banner .btn{margin-left:auto}
+.bud{display:flex;flex-direction:column;gap:12px}
+.budr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px}.budr .budt{grid-column:1/-1;order:3}
+.budt{height:12px;border-radius:6px;background:var(--ln2);position:relative;overflow:hidden}
+.budt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ryf)}
+.budt i.over{background:#C0392B}
+.budr .num{font-family:inherit;font-weight:700;font-size:13px}
+.goal{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--ln);border-radius:12px}
+.fc{display:flex;align-items:stretch;gap:6px;height:240px;position:relative}
+.fcc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.fcw{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.fcb{width:64%;max-width:34px;border-radius:4px 4px 0 0;background:var(--lb)}
+.fcb.neg{background:#C0392B;border-radius:0 0 4px 4px}
+.fcb.alt{background:var(--ryf)}
+.fcv{font-size:11px;font-weight:700;white-space:nowrap}
+.fcl{font-size:11px;color:var(--mu);white-space:nowrap}
+.fcz{position:absolute;left:0;right:0;border-top:1px dashed var(--mu);opacity:.5}
+.rng{width:100%;accent-color:var(--ryf);height:32px}
+.big{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.mem{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln2);font-size:14px}
+.mem:first-child{border-top:0}
+.mem small{display:block;color:var(--mu);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.steps div{background:var(--sf2);border-radius:12px;padding:12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.steps div.on{background:var(--okb);color:var(--ok)}
+.steps b{font-size:14px}
+.fold{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.fold button{text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.fold button[aria-pressed=true]{border-color:var(--ryf);background:var(--okb)}
+.fold small{color:var(--mu);font-size:12px}
+.pb{font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:6px}
+.pb h3{margin:14px 0 2px;font-size:17px}
+.pb h3:first-child{margin-top:0}
+.pb ul{margin:0;padding-left:20px}
+.pb .new{background:var(--gnb);border-radius:4px;padding:0 3px}
+.kid{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;border:1px solid var(--ln);background:var(--sf)}
+.kid .top2{display:flex;align-items:center;gap:12px}
+.kav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.wallet{width:280px;border-radius:16px;padding:16px;color:#fff;background:linear-gradient(160deg,#191B53,#0D459F);display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(10,12,40,.25)}
+.wallet small{color:#C9D6F2;font-size:12px;display:block}
+.wallet .wb{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.chat{display:flex;flex-direction:column;gap:10px}
+.disc{font-size:12px;color:var(--mu);border-top:1px solid var(--ln);padding-top:10px}
+.wid{background:var(--sf);border-radius:20px;padding:14px;box-shadow:0 8px 24px rgba(10,12,40,.12);display:flex;flex-direction:column;gap:6px;font-size:13px;width:170px}
+.wid.m{width:356px}
+.wid b{font-size:12px;color:var(--mu)}
+.wid .v{font-size:22px;font-weight:800;color:var(--ink)}
+.wids{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px;border-radius:24px;background:linear-gradient(160deg,#2A3A8F,#7FA3E0)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp>div{border-radius:12px;padding:14px;background:var(--sf2);display:flex;flex-direction:column;gap:4px}
+.cmp>div.on{background:var(--okb)}
+@media(max-width:900px){.acct{grid-template-columns:minmax(0,1fr) auto}.acct .bk{grid-column:1/-1}}
+@media(max-width:600px){.wmath{grid-template-columns:minmax(0,1fr)}.wmath div{display:flex;justify-content:space-between;align-items:baseline}.wdays li{grid-template-columns:52px minmax(0,1fr)}.wbal{grid-column:2;text-align:left;font-size:13px;color:var(--mu)}.cmp{grid-template-columns:minmax(0,1fr)}.wid.m{width:100%}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const app = document.getElementById('app');
+const money = (n, d = 2) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const m0 = n => money(n, 0);
+const sum = (a, f) => a.reduce((s, x) => s + (typeof f === 'function' ? f(x) : x[f]), 0);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IC = {
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  transactions: 'M4 6h16M4 12h16M4 18h10',
+  review: 'M20 6L9 17l-5-5',
+  banking: 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18',
+  budget: 'M21 12A9 9 0 1 1 12 3v9zM14 2.5A9 9 0 0 1 21.5 10H14z',
+  bills: 'M5 2v20l2.5-1.5L10 22l2-1.5 2 1.5 2.5-1.5L19 22V2l-2.5 1.5L14 2l-2 1.5L10 2 7.5 3.5zM9 8h6M9 12h6',
+  reports: 'M4 20V10M10 20V4M16 20v-6M22 20H2',
+  vault: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2',
+  family: 'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8',
+  link: 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
+  playbook: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12l2 2 4-4M8 18h8',
+  kids: 'M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9L9.6 7z',
+  ask: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  phone: 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
+  forecast: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  debt: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  subs: 'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',
+  bars: 'M4 6h16M4 12h16M4 18h16', x: 'M6 6l12 12M18 6L6 18', ok: 'M5 12.5l4.5 4.5L19 7.5',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', plus: 'M12 5v14M5 12h14',
+  spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6', warn: 'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'
+};
+const ico = (k, s = 18) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k] || ''}"/></svg>`;
+const head = (t, sub, acts = '') => `<div class="ph"><div><p>${sub}</p><h1>${t}</h1></div><div class="acts">${acts}</div></div>`;
+const B = (l, act, arg = '', cls = '', dis = false) => `<button type="button" class="btn ${cls}" data-act="${act}" data-arg="${arg}"${dis ? ' disabled' : ''}>${l}</button>`;
+const G = (l, to, cls = '') => `<button type="button" class="btn ${cls}" data-go="${to}">${l}</button>`;
+const X = (l, to) => `<button type="button" class="x" data-go="${to}">${l}</button>`;
+const kpi = (l, v, s = '', c = '') => `<div class="kpi"><span class="kl">${l}</span><span class="kv">${v}</span><span class="ks ${c}">${s}</span></div>`;
+const kpis = (...k) => `<section class="kpis">${k.join('')}</section>`;
+const card = (t, body, extra = '', cls = '') => `<section class="card ${cls}">${t ? `<div class="ch"><h2>${t}</h2>${extra}</div>` : ''}${body}</section>`;
+const pill = (t, c = '') => `<span class="pill ${c}">${t}</span>`;
+const field = (l, inner) => `<label class="fld">${l}${inner}</label>`;
+const inp = (id, v, extra = '') => `<input class="inp" id="${id}" value="${esc(v)}" ${extra}>`;
+const sel = (id, opts, v, ch = '', arg = '') => `<select class="inp" id="${id}" ${ch ? `data-ch="${ch}"` : ''} data-arg="${arg}">${opts.map(o => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+const val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+const tabs = (items, cur) => `<div class="tabs" role="tablist">${items.map(t => `<button role="tab" aria-selected="${t[0] === cur}" data-go="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+const tbl = (cols, rows, o = {}) => `<div class="tw"><table class="t stack"><thead><tr>${cols.map(c => `<th${c.r ? ' class="r"' : ''}>${c.l}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map((row, i) => `<tr>${cols.map(c => `<td data-l="${c.l}"${c.r ? ' class="r"' : ''}>${c.f ? c.f(row, i) : (row[c.k] ?? '')}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${cols.length}" class="empty">${o.empty || 'Nothing here'}</td></tr>`}</tbody></table></div>`;
+let toastT;
+const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3400); };
+
+/* ---------- dates: today is Tuesday, December 15, 2026 ---------- */
+const TODAY = 15;
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const dow = d => DOW[(d - 13 + 70) % 7]; // Dec 13, 2026 is a Sunday
+const dd = d => `${dow(d)} ${d}`;
+const dec = d => `Dec ${d}`;
+
+/* ---------- money math (same formulas as the app's debt payoff) ---------- */
+const payoff = (bal, apr, pay) => {
+  const r = apr / 12; if (pay <= bal * r) return { n: Infinity, interest: Infinity };
+  const n = -Math.log(1 - r * bal / pay) / Math.log(1 + r);
+  return { n, interest: pay * n - bal };
+};
+
+/* ---------- sample data ---------- */
+const init = () => ({
+  cur: 'fm-home', tour: { on: false, i: 0, min: false }, modal: null, nav: false, hh: 'carters',
+  stuckFixed: false, reviewed: [], kidRule: false, extra: 300, whatif: 'none', cushion: 100, waiting: '14 days',
+  succ: 'standby', playbook: 'saved', chat: [], sugg: [true, true, true], subsDone: {}, folder: 'All',
+  q: '', acctF: 'All accounts',
+  bills: [
+    { id: 'water', name: 'Water and sewer', amt: 64.18, due: 11, acct: 'Joint checking', whose: '', kind: 'bill', paid: false },
+    { id: 'mort', name: 'Mortgage', amt: 1570.00, due: 16, acct: 'Joint checking', whose: '', kind: 'bill', paid: false, note: 'Linked to Mortgage · includes escrow' },
+    { id: 'phone', name: 'Phone', amt: 142.00, due: 16, acct: 'Joint checking', whose: '', kind: 'bill', paid: false },
+    { id: 'elec', name: 'Electric', amt: 214.60, due: 17, acct: 'Joint checking', whose: '', kind: 'bill', paid: false, typical: 155.20 },
+    { id: 'after', name: 'After-school program', amt: 320.00, due: 17, acct: 'Joint checking', whose: 'Leo', kind: 'bill', paid: false },
+    { id: 'pay', name: 'Payroll · Sam', amt: 2850.00, due: 18, acct: 'Joint checking', whose: 'Sam', kind: 'income', paid: false },
+    { id: 'netflix', name: 'Netflix', amt: 22.99, due: 20, acct: 'Joint checking', whose: '', kind: 'bill', paid: false },
+    { id: 'visa', name: 'Visa Signature', amt: 1306.52, due: 21, acct: 'Joint checking', whose: '', kind: 'bill', paid: false, note: 'Linked to Visa · statement balance' },
+    { id: 'pay2', name: 'Payroll · Jordan', amt: 3120.00, due: 31, acct: 'Joint checking', whose: 'Jordan', kind: 'income', paid: false },
+    { id: 'truck', name: 'Truck loan', amt: 412.00, due: 28, acct: 'Joint checking', whose: '', kind: 'bill', paid: false, note: 'Linked to Truck loan' },
+    { id: 'ins', name: 'Car insurance', amt: 688.00, due: 'Jan 12', acct: 'Visa Signature', whose: '', kind: 'bill', paid: false, note: 'Every 6 months' }
+  ],
+  txns: [
+    [15, 'Hy-Vee', 'Groceries', 'Visa Signature', -86.42, true], [15, 'Shell', 'Gas', 'Jordan\'s checking', -48.10, true],
+    [14, 'Target', 'Household', 'Visa Signature', -63.20, false], [14, 'Roblox', 'Kids', 'Visa Signature', -9.99, false],
+    [14, 'Venmo from Grandma June', 'Gifts received', 'Joint checking', 50.00, false], [13, 'Spotify', 'Subscriptions', 'Visa Signature', -11.99, false],
+    [12, 'Costco', 'Groceries', 'Visa Signature', -214.37, false], [12, 'Kwik Trip', 'Gas', 'Jordan\'s checking', -41.60, false],
+    [11, 'Payroll · Jordan', 'Paychecks', 'Joint checking', 3120.00, false], [11, 'Transfer to Emergency savings', 'Transfer', 'Joint checking', -500.00, false],
+    [10, 'Valentino\'s', 'Restaurants', 'Visa Signature', -58.75, false], [10, 'OPPD', 'Utilities', 'Joint checking', -142.31, false],
+    [9, 'Amazon', 'Shopping', 'Capital One Venture', -36.48, false], [9, 'Walgreens', 'Health', 'Visa Signature', -18.92, false],
+    [8, 'Hulu', 'Subscriptions', 'Visa Signature', -18.99, false], [8, 'Hy-Vee', 'Groceries', 'Visa Signature', -132.05, false]
+  ],
+  review: [
+    { p: 'Hy-Vee', a: -86.42, acct: 'Visa Signature', guess: 'Groceries', why: 'Like 14 earlier Hy-Vee purchases', done: false },
+    { p: 'Shell', a: -48.10, acct: 'Jordan\'s checking', guess: 'Gas', why: 'Like 9 earlier Shell purchases', done: false },
+    { p: 'Target', a: -63.20, acct: 'Visa Signature', guess: 'Household', why: 'Most Target purchases go here', done: false },
+    { p: 'Roblox', a: -9.99, acct: 'Visa Signature', guess: 'Kids', why: 'Bought for Leo last month too', done: false, kid: true },
+    { p: 'Venmo from Grandma June', a: 50.00, acct: 'Joint checking', guess: 'Gifts received', why: 'New payee', done: false },
+    { p: 'Spotify', a: -11.99, acct: 'Visa Signature', guess: 'Subscriptions', why: 'Repeats every month', done: false }
+  ],
+  kids: {
+    Ava: { bal: 86.50, allow: '$10 every Saturday', color: '#2F8A5B', entries: [['Dec 12', 'Allowance', 10], ['Dec 9', 'Book fair', -12.00], ['Dec 5', 'Allowance', 10], ['Dec 1', 'Birthday money from Grandma June', 25]] },
+    Leo: { bal: 23.00, allow: '$5 every Saturday', color: '#B8642E', entries: [['Dec 12', 'Allowance', 5], ['Dec 8', 'Roblox · from Visa', -9.99], ['Dec 5', 'Allowance', 5]] }
+  },
+  docs: [
+    ['Will and trust · Jordan and Sam', 'Wills and estate', '', 'Mar 2024'], ['Life insurance policy · Sam', 'Insurance', '', 'Jun 2025'],
+    ['Car insurance cards', 'Insurance', 'Jan 12, 2027', 'Jul 2026'], ['Passport · Jordan', 'IDs and passports', 'Mar 3, 2027', 'Jan 2024'],
+    ['Passport · Sam', 'IDs and passports', 'Aug 19, 2031', 'Aug 2021'], ['Home deed', 'Home and property', '', 'May 2019'],
+    ['Homeowners policy', 'Insurance', 'Apr 30, 2027', 'Apr 2026'], ['2025 tax return', 'Taxes', '', 'Apr 2026'],
+    ['Truck title', 'Vehicles', '', 'Sep 2023'], ['Birth certificates · Ava and Leo', 'IDs and passports', '', 'Feb 2020']
+  ],
+  invites: []
+});
+let S = init();
+
+const ACCTS = () => [
+  { g: 'Cash', n: 'Joint checking', bank: 'First National Bank of Omaha ••2219', bal: 4212.40, pend: -177.30, avail: 4035.10, sent: '2 hours ago' },
+  { g: 'Cash', n: 'Jordan\'s checking', bank: 'Pinnacle Bank ••8840', bal: 600.00, pend: -48.10, avail: 551.90, sent: '2 hours ago', private: true },
+  { g: 'Cash', n: 'Emergency savings', bank: 'Ally Bank ••5102', bal: 24500.00, pend: 0, avail: 24500.00, sent: '5 hours ago' },
+  { g: 'Cards', n: 'Visa Signature', bank: 'First National Bank of Omaha ••4417', bal: -1306.52, pend: -86.42, avail: 8607.06, sent: '2 hours ago', due: 'Statement $1,306.52 due Dec 21 · 21.99%', bill: true },
+  { g: 'Cards', n: 'Capital One Venture', bank: 'Capital One ••6630', bal: -612.40, pend: 0, avail: 4387.60, sent: S.stuckFixed ? 'just now' : '3 days ago', stuck: !S.stuckFixed, due: 'Minimum $25 due Jan 4 · 24.99%' },
+  { g: 'Loans', n: 'Mortgage', bank: 'Mr. Cooper ••0912', bal: -212480.00, sent: 'yesterday', due: '$1,570 on Dec 16 · 6.125% · backed by Home' },
+  { g: 'Loans', n: 'Truck loan', bank: 'Pinnacle Bank ••3311', bal: -18940.11, sent: 'yesterday', due: '$412 on Dec 28 · 7.4% · backed by Truck' },
+  { g: 'Investments', n: '401(k) · Sam', bank: 'Fidelity ••7781', bal: 86200.00, sent: 'yesterday' },
+  { g: 'Investments', n: 'Roth IRA · Jordan', bank: 'Vanguard ••1209', bal: 31400.00, sent: 'yesterday' },
+  { g: 'Property', n: 'Home', bank: 'Value you typed · checked on Zillow', bal: 385000.00, equity: 385000 - 212480 },
+  { g: 'Property', n: 'Truck', bank: 'Value you typed · checked on KBB', bal: 24500.00, equity: 24500 - 18940.11 },
+  { g: 'Property', n: 'Honda Civic · Maya drives', bank: 'Value you typed · shown to Maya\'s household', bal: 9800.00 }
+];
+
+/* ---------- week ahead ---------- */
+const cashToday = () => 4212.40 + 600.00 - sum(S.bills.filter(b => b.paid && b.kind === 'bill'), 'amt') + sum(S.bills.filter(b => b.paid && b.kind === 'income'), 'amt');
+const week = () => {
+  let bal = cashToday(); const days = []; let low = { v: bal, d: TODAY };
+  for (let d = TODAY; d <= 21; d++) {
+    const items = S.bills.filter(b => !b.paid && b.due === d).map(b => ({ n: b.name, v: b.kind === 'income' ? b.amt : -b.amt }));
+    if (!items.length) continue;
+    bal += sum(items, 'v'); days.push({ d, items, bal });
+    if (bal < low.v) low = { v: bal, d };
+  }
+  const inWeek = S.bills.filter(b => !b.paid && typeof b.due === 'number' && b.due >= TODAY && b.due <= 21);
+  return { start: cashToday(), days, low, end: bal, bills: sum(inWeek.filter(b => b.kind === 'bill'), 'amt'), income: sum(inWeek.filter(b => b.kind === 'income'), 'amt'),
+    late: S.bills.filter(b => !b.paid && typeof b.due === 'number' && b.due < TODAY), bigger: inWeek.filter(b => b.typical && b.amt > b.typical * 1.25) };
+};
+const weekCard = (full = true) => {
+  const w = week();
+  const flags = [...w.late.map(b => [`${b.name} (${money(b.amt)}) was due Dec ${b.due} and isn't marked paid`, 'am']),
+    ...w.bigger.map(b => [`${b.name} is ${money(b.amt)}, more than the usual ${money(b.typical)}`, 'am'])];
+  return card('Week ahead', `<div class="week"><dl class="wmath"><div><dt>In checking and cash</dt><dd>${money(w.start)}</dd></div><div class="low"><dt>Lowest</dt><dd>${money(w.low.v)}<small>${w.low.d === TODAY ? 'today' : dow(w.low.d)}</small></dd></div><div><dt>End of week</dt><dd>${money(w.end)}</dd></div></dl>
+    <ol class="wdays">${w.days.map(d => `<li><span class="wdate">${dd(d.d)}</span><span class="witems">${d.items.map(it => `<span class="witem"><span>${it.n}</span><span class="amt ${it.v > 0 ? 'in' : ''}">${it.v > 0 ? '+' : '−'}${money(Math.abs(it.v))}</span></span>`).join('')}</span><span class="wbal ${d.d === w.low.d ? 'lowest' : ''}">${money(d.bal)}</span></li>`).join('')}</ol>
+    <p class="wtot">${money(w.bills)} in bills · ${money(w.income)} coming in</p>
+    ${flags.length ? `<ul class="flags">${flags.map(f => `<li class="${f[1]}">${f[0]}</li>`).join('')}</ul>` : ''}
+    ${full ? `<div class="watch"><span class="lab">Watching</span><button class="li" data-go="fm-linked" style="min-height:0;padding:0"><span class="f"><b>⚠ Maya's household</b> · Maya's checking<small class="warnl">About −$40 on Dec 19 (Phone $85 lands before Payroll on Sun Dec 20)</small></span></button></div>` : ''}</div>`,
+    `<span class="sub">through Mon Dec 21</span>`);
+};
+
+/* ---------- screens ---------- */
+const SC = {};
+const def = (id, t, r, nav) => { SC[id] = { t, r, nav: nav || id }; };
+
+def('fm-home', 'Home', () => {
+  const w = week(), unreviewed = S.review.filter(r => !r.done).length;
+  const att = [];
+  if (!S.stuckFixed) att.push(['am', 'Capital One stopped sending new transactions', 'It stopped sending new transactions; signing in again usually fixes it', B('Reconnect', 'fixStuck', '', 's')]);
+  if (!S.subsDone.hulu) att.push(['am', 'Hulu charged $18.99 on Dec 8 after you cancelled', 'Ask for a refund, or check the cancellation went through', G('See subscriptions', 'fm-subs', 's')]);
+  if (unreviewed) att.push(['', `${unreviewed} new transactions to review`, 'Most take one tap', G('Review now', 'fm-review', 's')]);
+  att.push(['', 'Car insurance renews Jan 12', 'Renewals can take weeks', G('Open the vault', 'fm-vault', 's')]);
+  const unpaid = S.bills.filter(b => !b.paid && b.kind === 'bill' && typeof b.due === 'number' && b.due <= 21);
+  return head('The Carter Family', 'Good morning, Jordan · Tuesday, December 15', G(ico('ask', 16) + ' Ask my AI Accountant', 'fm-assistant')) +
+    `<section class="card"><div class="ch"><h2>Needs your attention</h2></div><div class="attn">${att.map(a => `<div class="at ${a[0]}">${a[0] ? ico('warn', 18) : ico('ok', 18)}<span class="f"><b>${a[1]}</b><small>${a[2]}</small></span>${a[3]}</div>`).join('')}</div></section>
+    <div class="g2"><div class="col">${weekCard()}
+    ${card('Bills due', `<div class="list">${unpaid.map(b => `<div class="li" style="cursor:default"><span class="f"><b>${b.name}</b><small class="${b.due < TODAY ? 'bad' : ''}">${b.due < TODAY ? 'Late · was due ' + dec(b.due) : 'Due ' + dd(b.due)} · from ${b.acct}</small></span><b>${money(b.amt)}</b>${B(b.due < TODAY ? 'I paid' : 'Mark paid', 'paid', b.id, 's' + (b.due < TODAY ? ' p' : ''))}</div>`).join('') || '<p class="empty">Nothing due this week.</p>'}</div>`, X('See bills', 'fm-bills'))}</div>
+    <div class="col">${card('Balances', `<div class="bal">${[['Joint checking', 4212.40, 'Available ' + money(4035.10) + ' · $177.30 pending'], ['Jordan\'s checking', 600.00, 'Available ' + money(551.90)], ['Emergency savings', 24500.00, ''], ['Visa Signature', -1306.52, 'Available credit ' + money(8607.06)]].map(b => `<div class="balr"><span>${b[0]}<small>${b[2]}</small></span><b class="${b[1] < 0 ? '' : ''}">${money(b[1])}</b></div>`).join('')}</div>`, X('Accounts', 'fm-accounts'))}
+    ${card('Spending this month', budgetRows(5), X('Budgets', 'fm-budgets'))}
+    ${card('Net worth', `<span class="big">${m0(netWorth())}</span><span class="sub">Up ${m0(4210)} since November 15</span>`, X('Reports', 'fm-forecast'))}</div></div>`;
+});
+
+const netWorth = () => sum(ACCTS(), 'bal');
+const BUD = [['Groceries', 612.84, 850], ['Restaurants', 241.30, 250], ['Gas', 183.42, 260], ['Household', 177.66, 200], ['Kids', 118.98, 150], ['Shopping', 264.10, 200], ['Subscriptions', 87.95, 90], ['Health', 18.92, 120], ['Gifts', 145.00, 400]];
+const budgetRows = (n = 99) => `<div class="bud">${BUD.slice(0, n).map(b => `<div class="budr"><span>${b[0]}</span><div class="budt"><i class="${b[1] > b[2] ? 'over' : ''}" style="width:${Math.min(100, b[1] / b[2] * 100).toFixed(1)}%"></i></div><span class="num ${b[1] > b[2] ? 'bad' : ''}">${m0(b[1])} of ${m0(b[2])}</span></div>`).join('')}</div>`;
+
+def('fm-review', 'Review', () => {
+  const left = S.review.filter(r => !r.done);
+  return head('Review new transactions', `${left.length} waiting · guesses come from how your family sorted things before`, B('Accept all guesses', 'revAll', '', 'p', !left.length)) +
+    (left.length ? card('', `<div class="list">${S.review.map((r, i) => r.done ? '' : `<div class="li" style="cursor:default;flex-wrap:wrap"><span class="f"><b>${r.p}</b><small>${r.acct} · ${r.why}</small></span><b class="${r.a > 0 ? 'good' : ''}">${r.a > 0 ? '+' : ''}${money(r.a)}</b>${sel('rc' + i, ['Groceries', 'Gas', 'Household', 'Kids', 'Gifts received', 'Subscriptions', 'Restaurants', 'Shopping'], r.guess)}${r.kid ? B('Take out of Leo\'s money', 'revKid', i, 's') : ''}${B('Accept', 'revOne', i, 's p')}</div>`).join('')}</div>`) :
+      `<div class="banner ok">${ico('ok')} All caught up. New transactions show up here after each morning's bank refresh.</div>`) +
+    `<div class="note">The guesses never change anything on their own. Each one waits for someone in the family to accept it.</div>`;
+});
+
+def('fm-transactions', 'Transactions', () => {
+  const q = S.q.toLowerCase(), f = S.acctF;
+  const rows = S.txns.filter(t => (f === 'All accounts' || t[3] === f) && (!q || (t[1] + t[2]).toLowerCase().includes(q)));
+  return head('Transactions', 'Every account, newest first', B(ico('plus', 16) + ' Add a transaction', 'addTxn')) +
+    `<div class="row">${sel('acctF', ['All accounts', 'Joint checking', 'Jordan\'s checking', 'Visa Signature', 'Capital One Venture'], f, 'acctF')}<label class="srch" style="max-width:360px">${ico('search', 16)}<input type="search" id="tq" data-in="tq" value="${esc(S.q)}" placeholder="Search payee or category" aria-label="Search transactions"></label></div>` +
+    card('', tbl([{ l: 'Date', f: t => dec(t[0]) }, { l: 'Payee', f: t => `<b>${esc(t[1])}</b>${t[5] ? ' ' + pill('Pending', 'wn') : ''}` }, { l: 'Category', k: 2 }, { l: 'Account', k: 3 }, { l: 'Amount', r: 1, f: t => `<b class="${t[4] > 0 ? 'good' : ''}">${t[4] > 0 ? '+' : ''}${money(t[4])}</b>` }], rows, { empty: 'No transactions match.' }));
+});
+
+def('fm-accounts', 'Accounts', () => {
+  const A = ACCTS(), groups = ['Cash', 'Cards', 'Loans', 'Investments', 'Property'];
+  return head('Accounts', 'Balances include pending charges · Current and Available are what your bank reports', B(ico('plus', 16) + ' Connect a bank', 'toastMsg', 'Plaid Link opens here to connect a bank (demo)', 'p') + B('Add account by hand', 'toastMsg', 'Add a car, a home or an account your bank can\'t connect (demo)')) +
+    tabs([['fm-accounts', 'Accounts'], ['fm-invest', 'Investments']], 'fm-accounts') +
+    (S.stuckFixed ? '' : `<div class="banner">${ico('warn')} Capital One hasn't sent new activity in 3 days. Balances can still move, but new transactions aren't arriving. ${B('Sign in again', 'fixStuck', '', 's p')}</div>`) +
+    kpis(kpi('Net worth', m0(netWorth()), 'Up $4,210 in the last month', 'up'), kpi('Cash', m0(29312.40), '3 accounts'), kpi('Owed on cards and loans', m0(Math.abs(-1306.52 - 612.40 - 212480 - 18940.11)), '4 accounts'), kpi('Home and truck equity', m0(172520 + 5559.89), 'From the values you typed')) +
+    groups.map(g => card(g, A.filter(a => a.g === g).map(a => `<div class="acct ${a.stuck ? 'stuck' : ''}"><span class="nm"><b>${a.n}${a.private ? ' ' + pill('Private · Jordan') : ''}</b><small>${a.bank}</small>${a.due ? `<small>${a.due}</small>` : ''}</span><span class="bk sub">${a.sent ? 'Bank sent ' + a.sent : a.equity != null ? 'Equity ' + m0(a.equity) : ''}${a.stuck ? '<br><b class="warn">Stuck: sign in again</b>' : ''}</span><span class="amt"><b>${money(a.bal)}</b>${a.avail != null ? `<small>Current ${money(a.bal - (a.pend || 0))} · Available ${money(a.avail)}</small>` : ''}${a.bill ? B('Add as a bill', 'toastMsg', 'Already on your bills list: follows the bank\'s statement balance and due date', 's') : ''}</span></div>`).join(''))).join('');
+});
+
+def('fm-invest', 'Investments', () => head('Investments', 'Pro plan · holdings and what your fund fees cost you') + tabs([['fm-accounts', 'Accounts'], ['fm-invest', 'Investments']], 'fm-invest') +
+  kpis(kpi('Invested', m0(117600), '2 accounts'), kpi('Year to date', '+9.8%', '+$10,480', 'up'), kpi('Fund fees a year', '$148', 'From the expense ratios you entered')) +
+  card('Holdings', tbl([{ l: 'Fund', f: h => `<b>${h[0]}</b>` }, { l: 'Account', k: 1 }, { l: 'Expense ratio', r: 1, k: 2 }, { l: 'Fees a year', r: 1, k: 3 }, { l: 'Value', r: 1, f: h => m0(h[4]) }],
+    [['Target date 2045 fund', '401(k) · Sam', '0.12%', '$103', 86200], ['Total stock market index', 'Roth IRA · Jordan', '0.04%', '$9', 22400], ['Total bond market index', 'Roth IRA · Jordan', '0.05%', '$5', 6400], ['Money market', 'Roth IRA · Jordan', '0.11%', '$3', 2600]])) +
+  `<div class="note">Auctix shows what your funds cost. It never recommends funds or gives investment advice.</div>`, 'fm-accounts');
+
+def('fm-budgets', 'Budgets and goals', () => head('Budget: December', 'Budgets roll over · the thin line marks each budget', B('Start from my last 3 months of spending', 'toastMsg', 'Budgets set from your average spending, Sep to Nov (demo)')) +
+  kpis(kpi('Spent this month', m0(sum(BUD, 1)), 'of ' + m0(sum(BUD, 2)) + ' budgeted'), kpi('Over budget', '1 category', 'Shopping', 'bad'), kpi('Left this month', m0(sum(BUD, 2) - sum(BUD, 1)), '16 days to go')) +
+  `<div class="g2">${card('Monthly budget', budgetRows())}${card('Goals', [['Emergency fund: 6 months', 24500, 30000, 'On track for August 2027'], ['Disney trip, spring 2028', 2150, 7500, '$300 a month gets you there'], ['Ava\'s college', 14800, 60000, 'In the 529 plan']].map(g => `<div class="goal"><div class="row"><b style="flex:1">${g[0]}</b><span class="sub">${m0(g[1])} of ${m0(g[2])}</span></div><div class="budt"><i style="width:${(g[1] / g[2] * 100).toFixed(1)}%"></i></div><span class="sub">${g[3]}</span></div>`).join(''), X('Add a goal', 'fm-budgets'))}</div>`, 'fm-budgets');
+
+def('fm-bills', 'Bills and income', () => {
+  const list = S.bills;
+  return head('Bills and income', 'Reminders go out before each bill is due · income is marked received when the deposit arrives', B(ico('plus', 16) + ' Add', 'addBill', '', 'p')) +
+    tabs([['fm-bills', 'Coming up'], ['fm-subs', 'Subscriptions']], 'fm-bills') +
+    card('', tbl([{ l: 'Due', f: b => typeof b.due === 'number' ? (b.due < TODAY && !b.paid ? `<b class="bad">${dec(b.due)} · late</b>` : dd(b.due)) : b.due },
+      { l: 'Name', f: b => `<b>${b.name}</b>${b.note ? `<br><span class="sub">${b.note}</span>` : ''}` },
+      { l: 'From', f: b => b.acct + (b.whose ? `<br><span class="sub">Whose: ${b.whose}</span>` : '') },
+      { l: 'Amount', r: 1, f: b => `<b class="${b.kind === 'income' ? 'good' : ''}">${b.kind === 'income' ? '+' : ''}${money(b.amt)}</b>` },
+      { l: '', r: 1, f: b => b.paid ? pill(b.kind === 'income' ? 'Received' : 'Paid', 'gn') : b.kind === 'income' ? pill('Expected') : B('Mark paid', 'paid', b.id, 's') }], list)) +
+    `<div class="note">Bills linked to a card or loan follow the bank: the Visa amount tracks your statement balance, and the due dates move when the bank's do.</div>`;
+}, 'fm-bills');
+
+const SUBS = [
+  { k: 'netflix', n: 'Netflix', a: 22.99, was: 15.49, last: 'Nov 20', note: 'Price went up 48% since last year' },
+  { k: 'hulu', n: 'Hulu', a: 18.99, last: 'Dec 8', note: 'Charged after you marked it cancelled on Nov 20', bad: true },
+  { k: 'spotify', n: 'Spotify Family', a: 11.99, last: 'Dec 13' },
+  { k: 'peacock', n: 'Peacock', a: 7.99, last: 'Dec 2', note: 'Worth a look: no streaming on your other cards since August' },
+  { k: 'gym', n: 'Planet Fitness', a: 24.99, last: 'Dec 1' },
+  { k: 'icloud', n: 'iCloud+', a: 2.99, last: 'Dec 6' },
+  { k: 'xbox', n: 'Xbox Game Pass', a: 16.99, last: 'Nov 28', note: 'Not on your bills list yet' }
+];
+def('fm-subs', 'Subscriptions', () => {
+  const live = SUBS.filter(s => S.subsDone[s.k] !== 'cancel');
+  return head('Subscriptions', 'Every repeating charge, found in your transactions') + tabs([['fm-bills', 'Coming up'], ['fm-subs', 'Subscriptions']], 'fm-subs') +
+    kpis(kpi('Each month', money(sum(live, 'a')), live.length + ' subscriptions'), kpi('Each year', m0(sum(live, 'a') * 12), 'at today\'s prices'), kpi('Worth a look', String(SUBS.filter(s => s.note && !S.subsDone[s.k]).length), 'price rises and extra charges', 'warn')) +
+    card('', `<div class="list">${SUBS.map(s => { const d = S.subsDone[s.k]; return `<div class="li" style="cursor:default;flex-wrap:wrap"><span class="f"><b>${s.n}</b><small class="${s.bad && !d ? 'bad' : s.note && !d ? 'warn' : ''}">${d === 'cancel' ? 'Marked cancelled · we\'ll tell you if it charges again' : d === 'refund' ? 'Refund script copied · check back after Hulu replies' : d === 'track' ? 'Tracked on your bills list' : d === 'skip' ? 'Skipped' : (s.note || 'Last charged ' + s.last)}</small></span><b>${money(s.a)}/mo${s.was ? `<br><span class="sub" style="font-weight:600">was ${money(s.was)}</span>` : ''}</b>${d ? '' : s.bad ? B('Ask for a refund', 'sub', s.k + ':refund', 's p') : (s.k === 'xbox' ? B('Track', 'sub', s.k + ':track', 's') + B('Skip', 'sub', s.k + ':skip', 's') : B('Mark cancelled', 'sub', s.k + ':cancel', 's'))}</div>`; }).join('')}</div>`) +
+    `<div class="note">Free version without an account: the subscription finder at family.auctix.com reads a bank file in your own browser and never sends it to Auctix.</div>`;
+}, 'fm-bills');
+
+/* forecast */
+const FW = ['Dec 21', 'Dec 28', 'Jan 4', 'Jan 11', 'Jan 18', 'Jan 25', 'Feb 1', 'Feb 8', 'Feb 15', 'Feb 22', 'Mar 1', 'Mar 8'];
+const FD = [-460, 1720, -610, -880, 1650, -540, -910, 1700, -420, -860, 1680, -520];
+const forecast = (mode = S.whatif) => {
+  let b = week().end; return FD.map((d, i) => {
+    b += d;
+    if (mode === 'cash' && i === 2) b -= 4200;
+    if (mode === 'visa' && (i === 4 || i === 8)) b -= 1400;
+    return b;
+  });
+};
+const fchart = vals => {
+  const mx = Math.max(...vals.map(Math.abs), 1), hasNeg = vals.some(v => v < 0), top = hasNeg ? 70 : 90;
+  return `<div class="fc" role="img" aria-label="Cash at the end of each week for 12 weeks">${vals.map((v, i) => `<div class="fcc"><span class="fcv ${v < 0 ? 'bad' : ''}">${m0(v)}</span><div class="fcw" style="${hasNeg ? 'justify-content:flex-end' : ''}"><div class="fcb ${v < 0 ? 'neg' : S.whatif !== 'none' ? 'alt' : ''}" style="height:${(Math.abs(v) / mx * top).toFixed(1)}%"></div></div><span class="fcl">${FW[i]}</span></div>`).join('')}</div>`;
+};
+def('fm-forecast', 'Cash forecast', () => {
+  const v = forecast(), low = Math.min(...v), li = v.indexOf(low);
+  return head('Cash forecast', 'Checking and cash, 12 weeks ahead, from your tracked bills and income') +
+    tabs([['fm-forecast', 'Cash forecast'], ['fm-debt', 'Debt payoff']], 'fm-forecast') +
+    card('What if…', `<div class="seg">${[['none', 'No change'], ['cash', 'New furnace: $4,200 cash on Jan 8'], ['visa', 'New furnace on Visa, paid over 3 statements']].map(o => `<button type="button" aria-pressed="${S.whatif === o[0]}" data-act="whatif" data-arg="${o[0]}">${o[1]}</button>`).join('')}</div>
+      <div class="cmp"><div class="${low < 0 ? '' : 'on'}"><span class="sub">Lowest week-end</span><b class="big ${low < 0 ? 'bad' : ''}">${m0(low)}</b><span class="sub">week of ${FW[li]}</span></div><div><span class="sub">End of the 12 weeks</span><b class="big">${m0(v[11])}</b><span class="sub">week of Mar 8</span></div></div>
+      ${fchart(v)}${S.whatif !== 'none' ? `<div class="row">${B('Make it real', 'toastMsg', S.whatif === 'cash' ? 'Added a one-time $4,200 bill on Jan 8 (demo)' : 'Added three $1,400 one-time bills on Visa\'s due dates (demo)', 's p')}<span class="sub">Turns this into bills on your list. Scenarios never change your bills until you do this.</span></div>` : ''}`);
+}, 'fm-forecast');
+
+def('fm-debt', 'Debt payoff', () => {
+  const b = payoff(18940.11, 0.074, 412), x = payoff(18940.11, 0.074, 412 + S.extra);
+  return head('Debt payoff', 'Rates and payments come from your banks where they report them') + tabs([['fm-forecast', 'Cash forecast'], ['fm-debt', 'Debt payoff']], 'fm-debt') +
+    `<div class="g2">${card('Your debts', tbl([{ l: 'Debt', f: d => `<b>${d[0]}</b>` }, { l: 'Rate', r: 1, k: 1 }, { l: 'Payment', r: 1, k: 2 }, { l: 'Owed', r: 1, f: d => money(d[3]) }],
+      [['Capital One Venture', '24.99%', '$25 min', 612.40], ['Visa Signature', '21.99%', '$35 min', 1306.52], ['Truck loan', '7.4%', '$412', 18940.11], ['Mortgage', '6.125%', '$1,570', 212480]]))}
+    ${card('Your plan: extra on the truck loan', `<label class="fld">Extra each month: ${m0(S.extra)}<input class="rng" type="range" id="extra" min="0" max="800" step="25" value="${S.extra}" data-in="extra"></label>
+      <div class="cmp"><div><span class="sub">Paid off</span><b class="big">${Math.round(x.n)} months</b><span class="sub">instead of ${Math.round(b.n)}</span></div><div class="on"><span class="sub">Interest saved</span><b class="big">${m0(b.interest - x.interest)}</b><span class="sub">${m0(x.interest)} in interest instead of ${m0(b.interest)}</span></div></div>
+      <span class="sub">Highest rate first would pay the cards before the truck. Try the extra on the cards in the AI Accountant.</span>`)}</div>`;
+}, 'fm-forecast');
+
+/* family */
+const MEMBERS = () => [
+  ['JC', 'Jordan Carter', 'Owner · you', '#0D459F', 'Full control, including billing and adding other owners.'],
+  ['SC', 'Sam Carter', 'Co-owner', '#3A4BA0', 'Full control, except adding or removing owners.'],
+  ['AV', 'Ava', 'No sign-in · age 10', '#2F8A5B', 'In the family for Kids\' money. Give Ava a sign-in when she\'s ready.'],
+  ['LE', 'Leo', 'No sign-in · age 7', '#B8642E', 'In the family for Kids\' money.'],
+  ['PN', 'Pat Nguyen, CPA', 'Advisor · until Apr 30, 2027', '#5A6072', 'Read-only access for an accountant or advisor. Doesn\'t use one of your sign-ins.'],
+  ['RM', 'Rachel Moore', 'Successor · ' + (S.succ === 'standby' ? 'on standby' : S.succ === 'asked' ? 'asked for access' : S.succ === 'open' ? 'access open' : 'turned down'), '#7A4A00', 'Named to take over. No financial access until takeover is activated. Doesn\'t use a sign-in.'],
+  ...S.invites.map(v => [v[0].slice(0, 2).toUpperCase(), v[0], v[1] + ' · invited', '#8F9CC8', 'Invitation sent. They join when they accept.'])
+];
+def('fm-family', 'Family', () => head('Family', 'The Carter Family · Pro plan · 6 family sign-ins, 2 used', B(ico('plus', 16) + ' Invite someone', 'invite', '', 'p')) +
+  tabs([['fm-family', 'Family members'], ['fm-linked', 'Linked households']], 'fm-family') +
+  `<div class="g2">${card('Family members', `<div>${MEMBERS().map(m => `<div class="mem"><span class="av" style="background:${m[3]}">${m[0]}</span><span><b>${m[1]}</b><small>${m[2]}</small><small>${m[4]}</small></span>${m[1] === 'Ava' ? B('Give Ava a sign-in', 'toastMsg', 'Invitation ready for Ava. Everything already in her name stays linked to her (demo)', 's') : ''}</div>`).join('')}</div>`)}
+  ${card('If something happens', `<p style="margin:0;font-size:14px">Rachel Moore is named to take over. She sees only the household's name until she asks for access and the waiting period passes.</p>
+    ${field('Waiting period', sel('wait', ['7 days', '14 days', '30 days'], S.waiting, 'wait'))}
+    <div class="steps">${[['Named', 'standby'], ['Asks', 'asked'], ['Waiting', 'asked'], ['Access opens', 'open']].map((s, i) => `<div class="${(S.succ === 'standby' && i === 0) || (S.succ === 'asked' && i > 0 && i < 3) || (S.succ === 'open' && i === 3) ? 'on' : ''}"><b>${i + 1}. ${s[0]}</b>${['Sees nothing yet', 'Owners are told', 'Reminders at 7, 3 and 1 days', 'Accounts, vault and playbook'][i]}</div>`).join('')}</div>
+    ${S.succ === 'standby' ? B('Preview: Rachel asks for access', 'succAsk', '', 's') : S.succ === 'asked' ? `<div class="banner">Rachel asked for access today. It opens on ${S.waiting === '7 days' ? 'Dec 22' : S.waiting === '14 days' ? 'Dec 29' : 'Jan 14'} unless an owner turns it down. ${B('Approve now', 'succOpen', '', 's')}${B('Turn down', 'succNo', '', 's')}</div>` : S.succ === 'open' ? `<div class="banner ok">Access is open. Rachel now sees the household as a co-owner would. ${B('Reset preview', 'succReset', '', 's')}</div>` : `<div class="banner info">Turned down. Rachel can ask again in 7 days. ${B('Reset preview', 'succReset', '', 's')}</div>`}`)}</div>`, 'fm-family');
+
+def('fm-linked', 'Linked households', () => head('Linked households', 'Every account lives in exactly one household and counts only there') +
+  tabs([['fm-family', 'Family members'], ['fm-linked', 'Linked households']], 'fm-linked') +
+  `<div class="g11">${card('Your family', `<div class="list"><div class="li" style="cursor:default"><span class="av" style="background:#9B1C4B">MC</span><span class="f"><b>Maya's household</b><small>Maya Carter, 22 · linked as your child's household · you pay for her plan</small></span></div><div class="li" style="cursor:default"><span class="av" style="background:#5A2EA6">MD</span><span class="f"><b>Mom &amp; Dad</b><small>A separate household where you're a co-owner. Switch to it from the sidebar.</small></span>${G('Open', 'fm-parents', 's')}</div></div>`)}
+  ${card('Accounts you watch', `<div class="acct" style="border:0;padding-top:0"><span class="nm"><b>⚠ Maya's checking</b><small>Maya's household · cushion ${m0(S.cushion)}</small></span><span class="bk"><b class="warn">About −$40 on Dec 19</b><br><span class="sub">Phone $85 lands before Payroll on Sun Dec 20</span></span><span class="amt"><b>$312.18</b><small>Available</small></span></div>
+    ${field('Cushion', sel('cush', ['$50', '$100', '$250'], m0(S.cushion), 'cush'))}
+    <div class="note">The daily check looks 14 days ahead at Maya's balance and the bills on her account, and emails you once when it's heading below the cushion. You see this account; it never counts in your totals, and Auctix never moves money.</div>`)}</div>
+  ${card('Your accounts other households see', tbl([{ l: 'Account', f: r => `<b>${r[0]}</b>` }, { l: 'Shown to', k: 1 }, { l: 'Why', k: 2 }, { l: '', r: 1, f: () => B('Stop showing', 'toastMsg', 'Maya\'s household no longer sees this account (demo)', 's') }],
+    [['Honda Civic · Maya drives', 'Maya\'s household', 'You own it and pay the insurance'], ['Car insurance bill', 'Maya\'s household', 'So she knows when it renews']]))}
+  ${B('Set up a grown kid\'s own household', 'toastMsg', 'Walks through every account in their name before anything moves (demo)')}`, 'fm-family');
+
+def('fm-vault', 'Vault', () => {
+  const F = ['All', 'IDs and passports', 'Insurance', 'Home and property', 'Vehicles', 'Taxes', 'Wills and estate', 'Medical', 'Banking and investments', 'Household'];
+  const docs = S.docs.filter(d => S.folder === 'All' || d[1] === S.folder);
+  const soon = S.docs.filter(d => /Jan|Mar 3, 2027/.test(d[2]));
+  return head('Vault', 'Pro plan · 1.2 GB of 10 GB used · every open is logged', B(ico('plus', 16) + ' Upload a document', 'upload', '', 'p')) +
+    (soon.length ? card('Expiring soon', `<div class="list">${soon.map(d => `<div class="li" style="cursor:default"><span class="f"><b>${d[0]}</b><small class="warn">Expires ${d[2]} · reminders 60 and 14 days before</small></span>${B('Open', 'openDoc', d[0], 's')}</div>`).join('')}</div>`) : '') +
+    `<div class="fold">${F.map(f => `<button type="button" aria-pressed="${S.folder === f}" data-act="folder" data-arg="${f}"><b>${f}</b><small>${f === 'All' ? S.docs.length : S.docs.filter(d => d[1] === f).length} documents</small></button>`).join('')}</div>` +
+    card(S.folder, tbl([{ l: 'Document', f: d => `<b>${esc(d[0])}</b>` }, { l: 'Folder', k: 1 }, { l: 'Expires', f: d => d[2] || '—' }, { l: 'Added', k: 3 }, { l: '', r: 1, f: d => B('Open', 'openDoc', esc(d[0]), 's') }], docs, { empty: 'Nothing in this folder yet.' })) +
+    card('Vault activity', `<div class="list">${[['Pat Nguyen opened 2025 tax return', 'Dec 2 · advisor, read-only'], ['Sam uploaded Car insurance cards', 'Jul 14'], ['Jordan opened Will and trust · Jordan and Sam', 'Jun 3']].map(a => `<div class="li" style="cursor:default"><span class="f"><b>${a[0]}</b><small>${a[1]}</small></span></div>`).join('')}</div>`);
+});
+
+def('fm-playbook', 'Family playbook', () => head('Family playbook', 'Who handles what, and what to do if something happens · saved by Jordan on Nov 30',
+  S.playbook === 'draft' ? B('Discard draft', 'pbDiscard') + B('Save', 'pbSave', '', 'p') : B(ico('spark', 16) + ' Update from today\'s accounts', 'pbDraft', '', 'p')) +
+  (S.playbook === 'draft' ? `<div class="banner info">${ico('spark')} The AI Accountant drafted an update. New lines are highlighted. Nothing changes until you save.</div>` : '') +
+  `<div class="g2">${card('', `<div class="pb">
+    <h3>If something happens to Jordan or Sam</h3><ul><li>Call Rachel Moore first. She's our named successor and can ask for access in Auctix Family.</li><li>Pat Nguyen, CPA, has our tax returns and can help with anything money-related.</li><li>The will and trust are in the vault under Wills and estate.</li></ul>
+    <h3>Bills that must keep getting paid</h3><ul><li>Mortgage, $1,570 around the 16th, from Joint checking.</li><li>Truck loan, $412 around the 28th.</li><li>Visa Signature: pay the statement balance by the 21st.</li>${S.playbook === 'draft' ? '<li class="new">Car insurance, $688 every 6 months, next on Jan 12 (on Visa).</li><li class="new">After-school program for Leo, $320 a month around the 17th.</li>' : ''}</ul>
+    <h3>Where the money is</h3><ul><li>Joint checking and the Visa are at First National Bank of Omaha.</li><li>Emergency savings is at Ally. It covers about five months of bills.</li><li>Sam's 401(k) is with Fidelity; Jordan's Roth IRA is with Vanguard.</li>${S.playbook === 'draft' ? '<li class="new">Capital One Venture card: small balance, used for online shopping.</li>' : ''}</ul>
+    <h3>Passwords</h3><ul><li>Passwords live in the family password manager. Sam and Rachel know how to get in.</li></ul></div>`)}
+    ${card('Checks', `<div class="list"><div class="li" style="cursor:default">${ico('ok')}<span class="f"><b>Vault has the essentials</b><small>Will, insurance, IDs, home papers and tax returns</small></span></div><div class="li" style="cursor:default">${ico('ok')}<span class="f"><b>Successor named</b><small>Rachel Moore, 14-day wait</small></span></div><div class="li" style="cursor:default">${ico('warn')}<span class="f"><b>2 bills aren't in the playbook</b><small>Update from today's accounts to add them</small></span></div></div><div class="note">The playbook covers only accounts the whole household can see, because several people read it.</div>`)}</div>`);
+
+def('fm-kids', 'Kids\' money', () => head('Kids\' money', 'Allowances, chores and savings · money you spend for a kid can come out of their balance', B('Add money', 'kidModal', 'add') + B('Take out', 'kidModal', 'out', 'p')) +
+  `<div class="g11">${Object.entries(S.kids).map(([n, k]) => `<div class="kid"><div class="top2"><span class="kav" style="background:${k.color}">${n[0]}</span><span style="flex:1"><b style="font-size:17px">${n}</b><br><span class="sub">${k.allow}</span></span><span class="big">${money(k.bal)}</span></div><div class="list">${k.entries.slice(0, 4).map(e => `<div class="li" style="cursor:default;min-height:40px"><span class="f">${e[1]}<small>${e[0]}</small></span><b class="${e[2] > 0 ? 'good' : ''}">${e[2] > 0 ? '+' : ''}${money(e[2])}</b></div>`).join('')}</div></div>`).join('')}</div>` +
+  `<div class="g2">${card('Rules', `<div class="list"><div class="li" style="cursor:default"><span class="f"><b>Roblox, any account → Leo</b><small>New Roblox charges come out of Leo's money automatically</small></span>${pill('On', 'gn')}</div><div class="li" style="cursor:default"><span class="f"><b>School lunch account, Joint checking → split Ava and Leo</b><small>One purchase can be split between kids</small></span>${pill('On', 'gn')}</div></div>`)}
+  ${card('Apple Wallet card', `<div class="wallet"><div class="row"><b>Ava's money</b><span style="margin-left:auto;font-size:12px;opacity:.8">Auctix Family</span></div><div><small>Balance</small><span class="wb">${money(S.kids.Ava.bal)}</span></div><small>Next allowance: $10 on Sat Dec 19</small></div>${B('Send to Ava\'s iPhone', 'toastMsg', 'A link to add the card was copied, ready to text to Ava (demo)', 's')}<span class="sub">Updates by itself when her balance changes. iPhone only for now.</span>`)}</div>`);
+
+const ASK = [
+  ['If we put an extra $300 a month on the truck loan, when is it paid off?', () => { const b = payoff(18940.11, 0.074, 412), x = payoff(18940.11, 0.074, 712); return `At 7.4% with the $412 payment, the ${money(18940.11)} balance is paid off in about ${Math.round(x.n)} months instead of ${Math.round(b.n)}, and you'd pay about ${m0(b.interest - x.interest)} less interest. Your two cards charge 22% to 25%, so the same $300 saves more there first: on top of their minimums it clears both (${money(1918.92)}) in about ${Math.ceil(payoff(1918.92, 0.2325, 360).n)} months.`; }],
+  ['Can we afford a $4,200 furnace in January?', () => { const c = Math.min(...forecast('cash')), v = Math.min(...forecast('visa')); return `Paying cash on Jan 8, your lowest week-end in the next 12 weeks would be about ${m0(c)}, ${c < 0 ? 'which is short' : 'which is tight'}. Putting it on the Visa and paying it over three statements keeps your lowest week-end around ${m0(v)}. Emergency savings (${m0(24500)}) could also cover it. Try both on the Cash forecast.`; }],
+  ['What are we spending on subscriptions?', () => `${money(sum(SUBS, 'a'))} a month across ${SUBS.length} subscriptions, about ${m0(sum(SUBS, 'a') * 12)} a year. Netflix went up from $15.49 to $22.99, Hulu charged again after you cancelled it, and Peacock hasn't been used since August.`],
+  ['Why is groceries higher this month?', () => `Groceries is at ${m0(612.84)} with 16 days left, against an average of ${m0(781)} for a full month. It's on pace for about ${m0(612.84 / 15 * 31)}. Two Costco trips (${m0(214.37)} on Dec 12 and ${m0(198.40)} on Dec 2) are most of the difference.`]
+];
+def('fm-assistant', 'AI Accountant', () => head('Ask my AI Accountant', 'Answers from your own balances, loans, bills and spending · sample answers in this demo') +
+  `<div class="g2">${card('', `<div class="chat">${S.chat.length ? S.chat.map(c => `<div class="bub me">${c[0]}</div><div class="bub">${c[1]}</div>`).join('') : '<p class="sub" style="margin:0">Pick a question to see how it answers.</p>'}${ASK.map((q, i) => `<button class="qbtn" data-act="askQ" data-arg="${i}">${q[0]}</button>`).join('')}</div>
+    <p class="disc">The AI Accountant is software, not a CPA or licensed accountant, and doesn't give tax, legal or investment advice. It only sees the accounts the person asking can see, and it never moves money or changes anything on its own.</p>`)}
+    ${card('Category suggestions', `<div class="list">${[['Kwik Trip · 4 purchases', 'Gas'], ['Valentino\'s', 'Restaurants'], ['Walgreens', 'Health']].map((s, i) => S.sugg[i] ? `<div class="li" style="cursor:default;flex-wrap:wrap"><span class="f"><b>${s[0]}</b><small>Suggested: ${s[1]}</small></span>${B('Accept', 'sugg', i, 's p')}${B('Skip', 'sugg', i, 's')}</div>` : '').join('') || '<p class="empty">No suggestions waiting.</p>'}</div>`)}</div>`);
+
+def('fm-parents', 'Mom & Dad', () => head('Mom &amp; Dad', 'Gary and Linda Carter · you\'re a co-owner here · their own plan and records', G('Back to The Carter Family', 'fm-home')) +
+  `<div class="banner info">${ico('family')} A separate household. Nothing here counts in your family's totals, and your accounts aren't visible to them.</div>` +
+  `<section class="card"><div class="ch"><h2>Needs your attention</h2></div><div class="attn"><div class="at am">${ico('warn')}<span class="f"><b>Medicare Part D is $68.40, more than the usual $42.10</b><small>New plan year starts in January</small></span>${B('See bills', 'toastMsg', 'Bills for Mom & Dad\'s household (demo)', 's')}</div><div class="at">${ico('ok')}<span class="f"><b>Homeowners policy renews Feb 1</b><small>In their vault under Insurance</small></span></div></div></section>` +
+  `<div class="g2">${card('Week ahead', `<dl class="wmath"><div><dt>In checking and cash</dt><dd>$6,842.15</dd></div><div class="low"><dt>Lowest</dt><dd>$6,331.65<small>Thu</small></dd></div><div><dt>End of week</dt><dd>$7,517.65</dd></div></dl><ol class="wdays"><li><span class="wdate">Wed 16</span><span class="witems"><span class="witem"><span>Social Security · Gary</span><span class="amt in">+$2,142.00</span></span></span><span class="wbal">$8,984.15</span></li><li><span class="wdate">Thu 17</span><span class="witems"><span class="witem"><span>Medicare Part D</span><span class="amt">−$68.40</span></span><span class="witem"><span>Property tax installment</span><span class="amt">−$2,584.10</span></span></span><span class="wbal lowest">$6,331.65</span></li><li><span class="wdate">Mon 21</span><span class="witems"><span class="witem"><span>Pension · Linda</span><span class="amt in">+$1,186.00</span></span></span><span class="wbal">$7,517.65</span></li></ol>`)}
+  ${card('Balances', `<div class="bal">${[['Checking', 6842.15], ['Savings', 41200.00], ['IRA · Gary', 188400.00], ['Home', 260000.00]].map(b => `<div class="balr"><span>${b[0]}</span><b>${money(b[1])}</b></div>`).join('')}</div>`)}</div>` +
+  `<div class="note">In this demo, Home is filled in for Mom &amp; Dad's household. Every other page shows The Carter Family.</div>`, 'fm-parents');
+
+def('fm-phone', 'Phone app', () => head('iPhone and Android apps', 'Coming soon · Home, bills, the vault and kids\' money on your phone') +
+  `<div class="stage"><div class="phone" role="region" aria-label="Auctix Family phone app preview"><div class="pscr"><div class="pbar"><b>The Carter Family</b></div><div class="pbody">
+    <div class="pcard"><b>Week ahead</b><dl class="wmath" style="grid-template-columns:1fr 1fr 1fr"><div><dt>Now</dt><dd style="font-size:15px">${m0(week().start)}</dd></div><div class="low"><dt>Lowest</dt><dd style="font-size:15px">${m0(week().low.v)}</dd></div><div><dt>End</dt><dd style="font-size:15px">${m0(week().end)}</dd></div></dl></div>
+    <div class="pcard"><b>Balances</b><div class="bal">${[['Joint checking', 4212.40], ['Emergency savings', 24500], ['Visa Signature', -1306.52]].map(b => `<div class="balr"><span>${b[0]}</span><b>${money(b[1])}</b></div>`).join('')}</div></div>
+    <div class="pcard"><b>Bills due</b>${S.bills.filter(b => !b.paid && b.kind === 'bill' && typeof b.due === 'number' && b.due <= 21).slice(0, 4).map(b => `<div class="balr"><span>${b.name}<small>${b.due < TODAY ? 'Late' : dd(b.due)}</small></span><b>${money(b.amt)}</b></div>`).join('')}</div>
+  </div><div class="ptabs">${[['home', 'Home'], ['transactions', 'Activity'], ['bills', 'Bills'], ['vault', 'Vault'], ['bars', 'More']].map((t, i) => `<button aria-selected="${i === 0}">${ico(t[0], 20)}${t[1]}</button>`).join('')}</div></div></div>
+  <div class="side-note"><div class="wids"><div class="wid"><b>Week ahead</b><span class="v">${m0(week().low.v)}</span><span>Lowest, ${dow(week().low.d)}</span></div><div class="wid"><b>Kids' money</b><span>Ava <b style="color:var(--ink)">${money(S.kids.Ava.bal)}</b></span><span>Leo <b style="color:var(--ink)">${money(S.kids.Leo.bal)}</b></span></div><div class="wid m"><b>Bills due</b>${S.bills.filter(b => !b.paid && b.kind === 'bill' && typeof b.due === 'number' && b.due <= 21).slice(0, 3).map(b => `<span class="row" style="justify-content:space-between"><span>${b.name}</span><b style="color:var(--ink)">${money(b.amt)}</b></span>`).join('')}</div></div>
+  ${card('Coming soon', '<span class="sub">Home Screen and Lock Screen widgets for the week ahead, balances, bills due and kids\' money. Amounts hide on a locked Lock Screen. Face ID or your passcode when the app opens. Subscriptions are managed on the web.</span>')}</div></div>`);
+
+/* ---------- sidebar, tour, modals ---------- */
+const NAV = [['fm-home', 'Home', 'home'], ['h', 'Money'], ['fm-review', 'Review', 'review', () => S.review.filter(r => !r.done).length || ''], ['fm-transactions', 'Transactions', 'transactions'], ['fm-accounts', 'Accounts', 'banking'], ['fm-budgets', 'Budgets and goals', 'budget'], ['fm-bills', 'Bills and income', 'bills'], ['fm-forecast', 'Reports', 'reports'],
+  ['h', 'Protect'], ['fm-family', 'Family', 'family'], ['fm-vault', 'Vault', 'vault'], ['fm-playbook', 'Family playbook', 'playbook'], ['fm-kids', 'Kids\' money', 'kids'], ['h', 'Help'], ['fm-assistant', 'AI Accountant', 'ask'], ['h', 'Preview'], ['fm-phone', 'Phone app', 'phone', null, 'Soon']];
+const TOUR = [
+  ['fm-home', 'The week ahead, first', 'Home opens on the next seven days: cash today, each bill and paycheck on its day, and the lowest point. Try Mark paid on a bill and watch the week change.'],
+  ['fm-review', 'Review in a minute', 'New transactions arrive each morning with a guess based on how your family sorted things before. Nothing changes until someone accepts.'],
+  ['fm-accounts', 'Every bank, and when it last updated', 'Each account shows when the bank last sent activity. Capital One is stuck; press Sign in again to fix it.'],
+  ['fm-subs', 'The subscriptions you forgot', 'Every repeating charge, price increases, and a flag when one charges after you cancelled it.'],
+  ['fm-forecast', 'Try a big decision first', 'Pick the furnace scenarios and see what each does to your cash over 12 weeks. Nothing changes until you make it real.'],
+  ['fm-family', 'Everyone gets a role, and a successor', 'Owners, co-owners, kids, your CPA and a successor who sees nothing until takeover opens. Try the takeover preview.'],
+  ['fm-linked', 'Watch a grown kid\'s checking', 'Maya has her own household. You watch her checking and get one email when it\'s heading below the cushion you set.'],
+  ['fm-vault', 'The papers that matter', 'Wills, insurance, titles and IDs with renewal reminders and a log of who opened what.'],
+  ['fm-kids', 'Kids\' money', 'Allowances post on schedule, purchases come out of a kid\'s balance, and an Apple Wallet card shows it on their iPhone.'],
+  ['fm-assistant', 'Ask my AI Accountant', 'Ask what a decision would do to your money. It answers from your own numbers, and it never moves money.'],
+  ['fm-parents', 'Your parents\' household too', 'Switch households from the sidebar. Mom & Dad keep their own records and plan; you help as a co-owner.']
+];
+const M = {
+  welcome: () => `<h2>See what running your family's money on Auctix Family looks like</h2><p class="sub" style="margin:0">You're Jordan Carter. Your household is The Carter Family, and you also help run your parents' household. Everything is clickable and the numbers react. All names and figures are sample data.</p><div class="wel"><button type="button" class="welc" data-act="tourStart"><b>Take the guided tour</b><span>Eleven short steps through the highlights, about three minutes.</span></button><button type="button" class="welc" data-act="close"><b>Explore on your own</b><span>Start on Home and click anything. You can start the tour at any time.</span></button></div>`,
+  bill: () => `<h2>Add a bill or income</h2>${field('Name', inp('bn', 'Piano lessons'))}<div class="g11">${field('Amount', inp('ba', '120', 'inputmode="decimal"'))}${field('Next due', sel('bd', ['Dec 16', 'Dec 17', 'Dec 18', 'Dec 19', 'Dec 20', 'Dec 21', 'Dec 28'], 'Dec 19'))}</div><div class="g11">${field('Repeats', sel('bf', ['Monthly', 'Every 2 weeks', 'Weekly', 'Twice a month', 'Quarterly', 'Yearly', 'Once'], 'Monthly'))}${field('Kind', sel('bk', ['Bill', 'Income'], 'Bill'))}</div>${field('Paid from', sel('bacct', ['Joint checking', 'Jordan\'s checking', 'Visa Signature'], 'Joint checking'))}<div class="acts">${B('Cancel', 'close')}${B('Add', 'saveBill', '', 'p')}</div>`,
+  invite: () => `<h2>Invite someone</h2>${field('Name', inp('vn', 'Maya Carter'))}${field('Email', inp('ve', 'maya@example.com', 'type="email"'))}${field('Role', sel('vr', ['Adult', 'Teen', 'Co-owner', 'Advisor', 'Successor'], 'Adult'))}<p class="sub" style="margin:0">They get an email link, see this household and who invited them, and join when they press the button.</p><div class="acts">${B('Cancel', 'close')}${B('Send invitation', 'saveInvite', '', 'p')}</div>`,
+  upload: () => `<h2>Upload a document</h2>${field('Title', inp('dn', 'Umbrella insurance policy'))}${field('Folder', sel('df', ['Insurance', 'IDs and passports', 'Home and property', 'Vehicles', 'Taxes', 'Wills and estate', 'Medical', 'Banking and investments', 'Household', 'Other'], 'Insurance'))}${field('Expires (optional)', inp('dx', 'Nov 1, 2027'))}<div class="note">In the app you choose a PDF or photo here. Files stay private: each open uses a link that lasts 60 seconds and is logged.</div><div class="acts">${B('Cancel', 'close')}${B('Upload', 'saveDoc', '', 'p')}</div>`,
+  kid: k => `<h2>${k === 'add' ? 'Add money' : 'Take out'}</h2>${field('Kid', sel('kk', ['Ava', 'Leo'], 'Ava'))}${field('What for', inp('kw', k === 'add' ? 'Raked leaves' : 'Movie ticket'))}${field('Amount', inp('ka', k === 'add' ? '5' : '8.50', 'inputmode="decimal"'))}<div class="acts">${B('Cancel', 'close')}${B(k === 'add' ? 'Add' : 'Take out', 'saveKid', k, 'p')}</div>`,
+  txn: () => `<h2>Add a transaction</h2>${field('Payee', inp('tn', 'Farmers market'))}<div class="g11">${field('Amount', inp('ta', '-24', 'inputmode="decimal"'))}${field('Account', sel('tac', ['Joint checking', 'Jordan\'s checking'], 'Joint checking'))}</div><p class="sub" style="margin:0">On a bank account it waits as "Waiting for the bank" and joins the bank's copy when it arrives.</p><div class="acts">${B('Cancel', 'close')}${B('Add', 'saveTxn', '', 'p')}</div>`,
+  doc: n => `<h2>${esc(n)}</h2><div class="doc" style="min-height:200px;display:grid;place-items:center;color:#5A6072">${ico('doc', 40)}<span>Sample document preview</span></div><p class="sub" style="margin:0">Opened by Jordan just now. This open is added to the vault activity.</p><div class="acts">${B('Close', 'close', '', 'p')}</div>`
+};
+const modal = (k, arg) => { S.modal = { k, arg }; R(); setTimeout(() => { const f = document.querySelector('.mdl input, .mdl select, .mdl button'); if (f) f.focus(); }, 0); };
+
+/* ---------- actions ---------- */
+const A = {
+  close: () => { S.modal = null; R(); },
+  welcome: () => modal('welcome'),
+  reset: () => { const c = S.cur, t = S.tour; S = init(); S.cur = c; S.tour = t; R(); toast('Demo reset to the original sample data'); },
+  nav: () => { S.nav = !S.nav; R(); },
+  toastMsg: m => toast(m),
+  tourStart: () => { S.tour = { on: true, i: 0, min: false }; S.modal = null; go(TOUR[0][0], true); },
+  tourOpen: () => { S.tour.on = true; S.tour.min = false; if (S.cur !== TOUR[S.tour.i][0]) go(TOUR[S.tour.i][0], true); else R(); },
+  tourMin: () => { S.tour.min = true; R(); },
+  tourNext: () => { if (S.cur !== TOUR[S.tour.i][0]) { go(TOUR[S.tour.i][0], true); return; } if (S.tour.i >= TOUR.length - 1) { S.tour = { on: false, i: 0, min: false }; R(); toast('That\'s the tour. Keep clicking around, or start a free trial.'); return; } S.tour.i++; go(TOUR[S.tour.i][0], true); },
+  tourBack: () => { S.tour.i = Math.max(0, S.tour.i - 1); go(TOUR[S.tour.i][0], true); },
+  hh: v => { if (v === 'Mom & Dad') go('fm-parents'); else go('fm-home'); },
+  paid: id => { const b = S.bills.find(x => x.id === id); b.paid = true; R(); toast(`${b.name} marked paid · the week ahead is updated`); },
+  fixStuck: () => { S.stuckFixed = true; R(); toast('Signed in again at Capital One · new transactions will arrive with the next refresh'); },
+  revOne: i => { const r = S.review[i]; r.guess = val('rc' + i) || r.guess; r.done = true; R(); toast(`${r.p} filed under ${r.guess}`); },
+  revAll: () => { S.review.forEach(r => r.done = true); R(); toast('All guesses accepted'); },
+  revKid: i => { const r = S.review[i]; r.done = true; S.kids.Leo.bal += r.a; S.kids.Leo.entries.unshift(['Dec 14', r.p + ' · from Visa', r.a]); R(); toast(`${money(Math.abs(r.a))} taken out of Leo's money`); },
+  acctF: v => { S.acctF = v; R(); },
+  tq: v => { S.q = v; R(); },
+  addBill: () => modal('bill'),
+  saveBill: () => { const d = +val('bd').replace(/\D/g, ''), amt = Math.abs(parseFloat(val('ba')) || 0); S.bills.push({ id: 'b' + Date.now(), name: val('bn') || 'New bill', amt, due: d, acct: val('bacct'), whose: '', kind: val('bk') === 'Income' ? 'income' : 'bill', paid: false, note: val('bf') }); S.bills.sort((a, b) => (typeof a.due === 'number' ? a.due : 99) - (typeof b.due === 'number' ? b.due : 99)); S.modal = null; R(); toast('Added · it shows in the week ahead if it\'s due this week'); },
+  sub: a => { const [k, what] = a.split(':'); S.subsDone[k] = what; R(); toast({ cancel: 'Marked cancelled. If it charges again, you\'ll get an email', refund: 'A refund request script with your dates and amount was copied', track: 'Tracked as a repeating bill', skip: 'Skipped. It won\'t be suggested again' }[what]); },
+  whatif: v => { S.whatif = v; R(); },
+  extra: v => { S.extra = +v; R(); },
+  invite: () => modal('invite'),
+  saveInvite: () => { S.invites.push([val('vn') || 'New member', val('vr')]); S.modal = null; R(); toast('Invitation sent'); },
+  wait: v => { S.waiting = v; R(); },
+  succAsk: () => { S.succ = 'asked'; R(); toast('Owners and co-owners were told Rachel asked for access'); },
+  succOpen: () => { S.succ = 'open'; R(); },
+  succNo: () => { S.succ = 'no'; R(); },
+  succReset: () => { S.succ = 'standby'; R(); },
+  cush: v => { S.cushion = +v.replace(/\D/g, ''); R(); toast('Cushion updated'); },
+  folder: f => { S.folder = f; R(); },
+  upload: () => modal('upload'),
+  saveDoc: () => { S.docs.unshift([val('dn') || 'New document', val('df'), val('dx'), 'Dec 2026']); S.folder = 'All'; S.modal = null; R(); toast('Uploaded to the vault'); },
+  openDoc: n => modal('doc', n),
+  pbDraft: () => { S.playbook = 'draft'; R(); },
+  pbDiscard: () => { S.playbook = 'saved'; R(); toast('Draft discarded'); },
+  pbSave: () => { S.playbook = 'saved'; R(); toast('Playbook saved'); },
+  kidModal: k => modal('kid', k),
+  saveKid: k => { const n = val('kk'), a = Math.abs(parseFloat(val('ka')) || 0) * (k === 'add' ? 1 : -1); S.kids[n].bal += a; S.kids[n].entries.unshift(['Dec 15', val('kw') || (k === 'add' ? 'Added' : 'Taken out'), a]); S.modal = null; R(); toast(`${n}'s balance is now ${money(S.kids[n].bal)}`); },
+  addTxn: () => modal('txn'),
+  saveTxn: () => { S.txns.unshift([15, val('tn') || 'New transaction', 'Uncategorized', val('tac'), parseFloat(val('ta')) || 0, true]); S.modal = null; R(); toast('Saved as "Waiting for the bank"'); },
+  askQ: i => { const q = ASK[+i]; S.chat.push([q[0], q[1]()]); R(); },
+  sugg: i => { S.sugg[+i] = false; R(); }
+};
+
+/* ---------- shell ---------- */
+const SITE = /(^|\.)auctix\.com$/.test(location.hostname) || location.hostname === 'localhost' ? '' : 'https://auctix.com';
+const view = () => {
+  const sc = SC[S.cur], cur = sc.nav;
+  const nav = NAV.map(n => n[0] === 'h' ? `<h3>${n[1]}</h3>` : `<a href="#${n[0]}" data-go="${n[0]}"${n[0] === cur ? ' aria-current="page"' : ''}>${ico(n[2])}<span>${n[1]}</span>${n[4] ? `<span class="soon">${n[4]}</span>` : n[3] && n[3]() ? `<span class="cnt">${n[3]()}</span>` : ''}</a>`).join('');
+  const t = TOUR[S.tour.i];
+  const tourHtml = !S.tour.on ? `<button class="tpill" data-act="tourStart">Take the tour</button>` : S.tour.min ? `<button class="tpill" data-act="tourOpen">Tour · step ${S.tour.i + 1} of ${TOUR.length}</button>` :
+    `<aside class="tour" aria-label="Guided tour"><div class="tm"><span>Step ${S.tour.i + 1} of ${TOUR.length}</span><div class="tdots">${TOUR.map((_, i) => `<i class="${i === S.tour.i ? 'on' : ''}"></i>`).join('')}</div><button data-act="tourMin" aria-label="Hide tour">Hide</button></div><h4>${t[1]}</h4><p>${t[2]}</p>${S.cur !== t[0] ? `<p style="color:#F3C27A">You've wandered off. Next takes you back on the tour.</p>` : ''}<div class="row">${S.tour.i ? '<button data-act="tourBack">Back</button>' : ''}<button class="nx" data-act="tourNext">${S.tour.i === TOUR.length - 1 ? 'Finish' : 'Next'}</button></div></aside>`;
+  const modalHtml = S.modal ? `<div class="ov" role="dialog" aria-modal="true"><div class="bdp" data-act="close"></div><div class="mdl ${S.modal.k === 'welcome' ? 'wide' : ''}">${S.modal.k !== 'welcome' ? `<button class="ib" data-act="close" aria-label="Close" style="position:absolute;right:14px;top:14px;width:36px;height:36px">${ico('x', 16)}</button>` : ''}${M[S.modal.k](S.modal.arg)}</div></div>` : '';
+  const parents = S.cur === 'fm-parents';
+  return `<div class="demo"><a class="brand" href="${SITE}/home-solutions" aria-label="Auctix Family on auctix.com"><span class="mark">${LOGO()}</span>Auctix <small>Family · interactive demo · sample data</small></a><div class="dright"><button class="dbtn so" data-act="welcome">Start over</button><button class="dbtn" data-act="reset">Reset</button><a class="dbtn p" href="https://family.auctix.com/start">Start free trial</a></div></div>
+  <div class="shell ${S.nav ? 'open' : ''}">${S.nav ? '<div class="scrim" data-act="nav"></div>' : ''}<nav class="side" aria-label="Main"><a class="brand" href="#fm-home" data-go="fm-home" style="padding:4px 6px"><span class="mark">${LOGO()}</span>Auctix Family</a>
+  <div class="hhsw"><label for="hhsel">Household</label><select id="hhsel" class="hhsel" data-ch="hh"><option${parents ? '' : ' selected'}>The Carter Family</option><option${parents ? ' selected' : ''}>Mom &amp; Dad</option></select><span class="role">${parents ? 'Co-owner' : 'Owner'}<span class="plan">${parents ? 'Family' : 'Pro'}</span></span></div>
+  <button class="addb" data-act="addBill">+ Add</button><div class="nav">${nav}</div><div class="me"><span class="av">JC</span><span style="flex:1"><b>Jordan Carter</b><span>Two-factor on</span></span></div></nav>
+  <main class="main"><header class="top"><button class="ib menu" data-act="nav" aria-label="Open menu">${ico('bars')}</button><span class="chip">Sample data</span><span style="margin-left:auto" class="sub">${parents ? 'Mom &amp; Dad' : 'The Carter Family'}</span></header>
+  <div class="content">${sc.r()}</div></main></div>${tourHtml}${modalHtml}`;
+};
+const LOGO = (c = '#191B53', s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L3.5 20h4.2l1.6-3.4h5.4l1.6 3.4h4.2L12 3zm-1.2 10.4L12 10.6l1.2 2.8z" fill="${c}"/></svg>`;
+
+const R = () => {
+  const a = document.activeElement, fid = a && a.id, ss = a && a.selectionStart, se = a && a.selectionEnd;
+  app.innerHTML = view();
+  if (fid) { const n = document.getElementById(fid); if (n && n !== document.body) { n.focus({ preventScroll: true }); try { if (ss != null && n.setSelectionRange) n.setSelectionRange(ss, se); } catch (_) { } } }
+};
+const go = (id, fromTour) => {
+  if (!SC[id]) id = 'fm-home';
+  S.cur = id; S.nav = false; S.modal = null;
+  if (!fromTour && S.tour.on) { const j = TOUR.findIndex(x => x[0] === id); if (j >= 0) S.tour.i = j; }
+  try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (_) { }
+  R(); window.scrollTo(0, 0);
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go],[data-act]'); if (!el || el.disabled) return;
+  if (el.tagName === 'A' || el.dataset.go) e.preventDefault();
+  if (el.dataset.go) go(el.dataset.go);
+  else { const f = A[el.dataset.act]; if (f) f(el.dataset.arg, el, e); }
+});
+document.addEventListener('change', e => { const el = e.target.closest('[data-ch]'); if (el && A[el.dataset.ch]) A[el.dataset.ch](el.value, el); });
+document.addEventListener('input', e => { const el = e.target.closest('[data-in]'); if (el && A[el.dataset.in]) A[el.dataset.in](el.value, el); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.modal) A.close(); else if (S.nav) A.nav(); } });
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (SC[id] && id !== S.cur) go(id); });
+
+const start = location.hash.slice(1);
+if (SC[start]) { S.cur = start; R(); }
+else { S.cur = 'fm-home'; S.modal = { k: 'welcome' }; R(); }
+}
+
+</script>
+</body>
+</html>

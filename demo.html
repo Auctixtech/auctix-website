@@ -1165,7 +1165,7 @@ const A = {
 };
 
 /* ---------- shell ---------- */
-const SITE = /(^|\.)auctixtech\.com$/.test(location.hostname) || location.hostname === 'localhost' ? '' : 'https://auctixtech.com';
+const SITE = /(^|\.)auctix\.com$/.test(location.hostname) || location.hostname === 'localhost' ? '' : 'https://auctix.com';
 const LOGO = (c = '#191B53', s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L3.5 20h4.2l1.6-3.4h5.4l1.6 3.4h4.2L12 3zm-1.2 10.4L12 10.6l1.2 2.8z" fill="${c}"/></svg>`;
 const view = () => {
   const sc = SC[S.cur], ed = ED[sc.ed], t = ed.tour;
