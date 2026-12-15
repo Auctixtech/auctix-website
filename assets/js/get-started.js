@@ -1,5 +1,5 @@
 // Get started form: three steps, then a summary built from the visitor's own answers.
-// Submission: POST JSON to the form's data-endpoint (the AUCTIX web-form address) when set.
+// Submission: POST JSON to the form's data-endpoint (the Auctix Business web-form address) when set.
 // Until that endpoint exists, or if it fails, the summary offers to email the answers instead.
 (function () {
   var form = document.getElementById('gs-form');
