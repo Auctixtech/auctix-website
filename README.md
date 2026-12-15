@@ -11,7 +11,8 @@ Marketing site for Auctix LLC's two products: **Auctix Family** (household finan
 | `/business-solutions` | `business-solutions.html` (Auctix Business: platform, editions, IT services; `/business` redirects here) |
 | `/nonprofits` | `nonprofits.html` |
 | `/pricing` | `pricing.html` |
-| `/demo` | `demo.html` (interactive click-through demo with sample data; one self-contained file) |
+| `/demo` | `demo.html` (Auctix Business interactive click-through demo with sample data; one self-contained file) |
+| `/family-demo` | `family-demo.html` (Auctix Family interactive demo: the Carter Family, guided tour; one self-contained file, also published as https://claude.ai/artifact/1hkJJkvpJcwVPecrchv3kt; keep the two in sync) |
 | `/get-started` | `get-started.html` (three-step lead form, `assets/js/get-started.js`) |
 | any unknown URL | `404.html` |
 
