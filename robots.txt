@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://auctixtech.com/sitemap.xml
+Sitemap: https://auctix.com/sitemap.xml

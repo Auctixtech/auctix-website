@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://auctixtech.com/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://auctixtech.com/nonprofits</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://auctixtech.com/pricing</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://auctixtech.com/demo</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://auctixtech.com/get-started</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://auctix.com/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://auctix.com/home-solutions</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://auctix.com/business-solutions</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://auctix.com/nonprofits</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://auctix.com/pricing</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://auctix.com/demo</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://auctix.com/get-started</loc><lastmod>2026-11-15</lastmod></url>
 </urlset>
